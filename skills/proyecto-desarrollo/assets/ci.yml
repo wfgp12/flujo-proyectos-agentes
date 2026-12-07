@@ -1,3 +1,5 @@
+# Ejemplo para JavaScript/TypeScript con Node. Para otro stack, cambia el setup, los comandos
+# y las variables según la tabla de references/configuracion.md.
 # Copiar a .github/workflows/ci.yml y ajustar las tres variables de entorno de abajo.
 # Los nombres de los jobs son los checks obligatorios de la regla de protección de main.
 name: CI

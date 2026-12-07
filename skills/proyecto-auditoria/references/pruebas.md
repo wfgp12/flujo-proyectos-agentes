@@ -1,12 +1,12 @@
 # Revisión de pruebas, RNF y calidad
 
 ## 1. Suite completa
-- Todas las pruebas en verde en una instalación limpia (`npm ci`), sin `skip` ni `only`:
+- Todas las pruebas en verde en una instalación limpia de dependencias, sin `skip` ni `only`:
   `grep -rnE '\.(skip|only)\(|\bx(it|describe)\(' <carpetas de prueba>`.
 - Sin pruebas inestables: corre la suite tres veces y compara.
 
 ## 2. Mutación completa
-- `npx stryker run` sin modo incremental sobre toda la lógica.
+- La herramienta de mutación del stack, sin modo incremental, sobre toda la lógica.
 - Score por archivo frente al umbral del plan. Lista los archivos por debajo con sus
   mutantes sobrevivientes agrupados por comportamiento no verificado.
 - Los mutantes equivalentes deben estar anotados por el tester; si no lo están, es un

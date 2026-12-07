@@ -8,7 +8,7 @@ Guarda cada salida en `docs/auditoria/<fecha>/` y redacta los secretos.
 - Lista de endpoints: la especificación OpenAPI generada por el backend (por ejemplo
   `/api/docs-json`). Guárdala como `openapi.json`.
 - Pantallas: rutas del frontend (la carpeta `app/` en Expo Router, o el router que se use).
-- Dependencias: `npm ls --omit=dev --depth=0`.
+- Dependencias de producción: el listado del gestor de paquetes del stack.
 - Variables de entorno esperadas: `.env.example` de cada repo.
 - Zonas de riesgo: con Graphify, `graphify_rank_files`; sin Graphify, los servicios con
   lógica de dinero, autenticación y borrados.
@@ -16,7 +16,7 @@ Guarda cada salida en `docs/auditoria/<fecha>/` y redacta los secretos.
 ## 2. Dependencias
 | Herramienta | Comando | Qué da |
 |---|---|---|
-| npm audit | `npm audit --omit=dev --json > npm-audit.json` | Vulnerabilidades conocidas en dependencias de producción |
+| Auditor del stack | `npm audit --omit=dev`, `pip-audit`, `govulncheck ./...`, `cargo audit`, `composer audit`, `dotnet list package --vulnerable`, OWASP Dependency-Check | Vulnerabilidades conocidas en dependencias de producción |
 | OSV-Scanner | `osv-scanner scan source -r . > osv.txt` | Cruza contra la base OSV, incluido el lockfile |
 | Dependabot | Pestaña Security de GitHub | Alertas abiertas |
 
@@ -46,7 +46,7 @@ Si un secreto aparece en el historial, el hallazgo es crítico y la recomendaci�
 ## 6. Pruebas, rendimiento y accesibilidad
 | Herramienta | Uso |
 |---|---|
-| Stryker | `npx stryker run` completo, no incremental |
+| Mutación | La herramienta del stack (Stryker, PIT, mutmut, cargo-mutants...), corrida completa y no incremental |
 | Playwright | e2e web de los flujos críticos; `@axe-core/playwright` para accesibilidad |
 | Lighthouse | `npx lighthouse <url> --output html --output-path lighthouse.html` (rendimiento, accesibilidad, buenas prácticas) |
 | k6 | `k6 run carga.js` con los umbrales de los RNF (por ejemplo `http_req_duration: ['p(95)<800']`) |

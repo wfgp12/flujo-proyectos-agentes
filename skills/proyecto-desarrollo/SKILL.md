@@ -11,7 +11,10 @@ tester no sabe cómo se implementa, el implementador no ve el razonamiento del t
 ninguno carga el contexto de los demás.
 
 Se asume que la planeación ya existe (`docs/`, EDT en Notion, CLAUDE.md), hecha con
-`proyecto-inicio`.
+`proyecto-inicio`, y que el stack ya lo eligió el desarrollador. Esta skill funciona con
+cualquier lenguaje que tenga pruebas automatizadas y una herramienta de mutación. Los
+archivos de `assets/` traen ejemplos para JavaScript/TypeScript; para otro stack se adaptan
+los comandos, los patrones de pruebas y el CI con la tabla de `references/configuracion.md`.
 
 ## Roles
 
@@ -91,7 +94,7 @@ releer con grep. Si no, se leen los archivos cambiados desde ese commit.
 
 Sigue `references/configuracion.md`. Incluye: protección de `main`, worktree del tester,
 copiar los agentes y el hook de `assets/`, `settings.json`, el CI con los checks
-obligatorios, Stryker, SonarCloud y Graphify. Si hay dos repos, también la carpeta
+obligatorios, mutación, SonarCloud y Graphify. Si hay dos repos, también la carpeta
 `../coordinacion/` (ver `references/coordinacion.md`).
 
 ## Archivos de esta skill

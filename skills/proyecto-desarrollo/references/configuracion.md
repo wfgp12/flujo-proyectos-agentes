@@ -4,6 +4,27 @@ Se hace una vez por repo, como paquete del módulo 0 de la EDT. Las acciones que
 dependencias, crean worktrees o cambian la configuración de GitHub las aprueba el
 desarrollador.
 
+## 0. Herramientas según el stack elegido
+
+Los archivos de `assets/` vienen con ejemplos para JavaScript/TypeScript. Si el stack es
+otro, cambia los comandos de los agentes, `PROTEGIDAS` del hook, las variables del CI y los
+permisos de `settings.json` con las herramientas equivalentes. Confirma con el
+desarrollador las que no estén claras y verifica en la web que sigan mantenidas.
+
+| Stack | Pruebas | Mutación | Auditoría de dependencias | Dónde viven las pruebas |
+|---|---|---|---|---|
+| JavaScript / TypeScript | Vitest, Jest, Playwright | Stryker | `npm audit`, OSV-Scanner | `*.spec.ts`, `*.test.tsx`, `__tests__/`, `test/` |
+| Python | pytest | mutmut, Cosmic Ray | `pip-audit` | `tests/`, `test_*.py` |
+| Java / Kotlin | JUnit, Kotest | PIT (pitest) | OWASP Dependency-Check | `src/test/` |
+| C# / .NET | xUnit, NUnit | Stryker.NET | `dotnet list package --vulnerable` | proyectos `*.Tests` |
+| Go | `go test` | gremlins | `govulncheck` | `*_test.go` |
+| Rust | `cargo test` | cargo-mutants | `cargo audit` | `tests/`, módulos `mod tests` |
+| PHP | PHPUnit, Pest | Infection | `composer audit` | `tests/` |
+
+En Go y Rust las pruebas unitarias pueden vivir en el mismo archivo que el código. Si es
+así, el hook por ruta no alcanza a separar los carriles: acuerda con el desarrollador poner
+las pruebas en archivos o carpetas separados, o deja que el job del CI sea el único guardián.
+
 ## 1. Repo y protección de `main`
 - `main` es la rama por defecto y la única permanente.
 - Configura en GitHub lo que dice la sección «Configuración en GitHub» de `git.md`:
@@ -29,7 +50,7 @@ criterios/_plantilla.md                              ← assets/criterios-planti
 ## 3. Worktree del tester
 ```bash
 git worktree add --detach ../<repo>-tester origin/main
-cd ../<repo>-tester && npm ci
+cd ../<repo>-tester && <comando de instalación de dependencias>
 ```
 El tester solo escribe allí. Por cada paquete, el arquitecto crea la rama en ese worktree:
 `git -C ../<repo>-tester switch -c feature/<paquete> origin/main`. Después del commit
@@ -39,15 +60,15 @@ rama en dos carpetas.
 ## 4. Calidad en el CI
 - Copia `assets/ci.yml` a `.github/workflows/ci.yml` y ajusta las variables de entorno a
   los patrones del repo.
-- Scripts mínimos en `package.json`: `lint`, `build`, `test`, `test:cov` y
-  `test:mutacion`.
-- **Stryker:** `stryker.config.json` con `mutate` limitado a la lógica (servicios,
-  utilidades, adaptadores; no DTO, esquemas, módulos ni pantallas),
-  `"thresholds": { "high": 85, "low": 75, "break": 75 }` e `incremental: true`.
+- Comandos mínimos del repo, como scripts o targets de make: lint, build, pruebas,
+  pruebas con cobertura y mutación.
+- **Mutación:** limita lo que se muta a la lógica (servicios, utilidades, adaptadores; no
+  DTO, esquemas, módulos ni pantallas) y fija el umbral de corte del plan. En Stryker, por
+  ejemplo: `"thresholds": { "high": 85, "low": 75, "break": 75 }` e `incremental: true`.
 - **SonarCloud:** `sonar-project.properties`, secreto `SONAR_TOKEN` y un quality gate con
   cobertura ≥ 80 % en código nuevo, duplicación < 5 %, complejidad ≤ 10 por función y
   ninguna vulnerabilidad ni hotspot sin revisar.
-- **Dependabot** para npm y GitHub Actions, semanal.
+- **Dependabot** para el gestor de paquetes del stack y para GitHub Actions, semanal.
 - Opcional: una mutación completa nocturna (workflow programado) para ver la tendencia.
 
 ## 5. Graphify
