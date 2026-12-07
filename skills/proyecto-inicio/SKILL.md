@@ -27,7 +27,12 @@ cierre con `proyecto-auditoria`.
 4. **Fase por fase, con confirmación.** No avances de fase sin el OK explícito del
    desarrollador. Lo que quede sin resolver se marca `> Pendiente de decisión:` y no se
    inventa.
-5. **Datos reales de referencia.** Cuando hay cálculos, guarda casos con valores
+5. **El stack lo decide el desarrollador.** Ningún lenguaje, framework, base de datos ni
+   servicio viene impuesto. Se elige después de entender el problema: el agente analiza,
+   propone opciones con sus ventajas y desventajas, y el desarrollador decide. La decisión
+   queda en un ADR. Los nombres de tecnologías que aparecen en las plantillas son solo
+   ejemplos.
+6. **Datos reales de referencia.** Cuando hay cálculos, guarda casos con valores
    concretos. Por ejemplo: un pedido de $200.000 con un cupón del 15 % y envío gratis desde
    $150.000 da un total de $170.000. Después esos casos se vuelven criterios y pruebas.
 
@@ -64,7 +69,7 @@ la fase que las usa, no todas al principio.
 | 1. Acta | Inicio | `01-acta.md` | Acta aprobada |
 | 2. Requisitos | Planificación | `02-requisitos.md` | RF y RNF aprobados, con exclusiones explícitas |
 | 3. Dominio | Planificación | `03-dominio.md` | Glosario e invariantes aprobados |
-| 4. Arquitectura y ADR | Planificación | `04-arquitectura.md`, `adr/` | Stack y decisiones aceptadas |
+| 4. Arquitectura, stack y ADR | Planificación | `04-arquitectura.md`, `adr/` | El desarrollador elige el stack entre las opciones propuestas; ADR aceptados |
 | 5. Diseño de interfaz | Planificación | Flujos y wireframes en Figma | Pantallas clave aprobadas |
 | 6. Plan y EDT | Planificación | `05-plan.md`, base de EDT en Notion | EDT y umbrales de calidad aprobados |
 | 7. Arranque | Planificación → Ejecución | CLAUDE.md por repo, repos y CI listos | Listo para `proyecto-desarrollo` |
@@ -82,6 +87,8 @@ cuatro preguntas por vez. Usa AskUserQuestion cuando las respuestas se puedan li
 - ¿Qué evidencia hay del problema? Puede ser una experiencia propia, encuestas o datos.
 - ¿Qué pasa si no se resuelve? ¿Por qué hacerlo ahora?
 - Restricciones: presupuesto, plazo, plataformas, equipo, servicios gratuitos.
+- ¿Qué lenguajes, frameworks y servicios conoce o prefiere el equipo? ¿Hay alguno
+  obligatorio (por el cliente, la empresa, la universidad) o alguno descartado?
 - ¿Qué queda explícitamente fuera?
 
 Resume lo entendido en un párrafo y pide confirmación antes de la fase 1.
@@ -116,9 +123,27 @@ dominio para que los estados ilegales no se puedan representar:
 - Reglas de negocio con al menos un ejemplo numérico verificable cada una.
 - Enumeraciones cerradas.
 
-### Fase 4: arquitectura y ADR
+### Fase 4: arquitectura, stack y ADR
 
 Usa `references/plantillas/04-arquitectura.md` y `references/plantillas/adr.md`.
+
+**Elección del stack: una decisión compartida.** No asumas tecnologías. Con los requisitos,
+el dominio y las restricciones ya claros:
+
+1. Resume los factores que pesan: tipo de cliente (web, móvil, escritorio), forma de los
+   datos (relacional o de documentos), carga esperada, presupuesto y hosting, lo que el
+   equipo ya sabe, el tiempo disponible y el ecosistema de pruebas (que exista una
+   herramienta de mutación y de cobertura para ese lenguaje).
+2. Propón dos o tres combinaciones viables por capa (cliente, API, base de datos,
+   autenticación, hosting), cada una con sus ventajas, sus desventajas y su costo. Marca
+   cuál recomiendas y por qué. Busca en la web el estado actual de cada opción antes de
+   proponerla: versiones, capas gratuitas y mantenimiento.
+3. El desarrollador elige. Puede tomar una opción tal cual, mezclarlas o traer otra.
+4. Registra la decisión en un ADR por capa o en uno de stack, con las alternativas
+   descartadas y la razón. Si más adelante el desarrollador cambia de opinión, se escribe un
+   ADR nuevo que reemplaza al anterior.
+
+Con el stack decidido:
 
 - C4 nivel 1 (contexto) y nivel 2 (contenedores), en Mermaid dentro del Markdown para que
   GitHub los renderice. El nivel 3 (componentes) se dibuja solo para un contenedor
@@ -149,8 +174,8 @@ Usa `references/plantillas/05-plan.md` y `references/notion-edt.md`.
 
 ### Fase 7: arranque
 
-1. Crea los repos (`<proyecto>-backend`, `<proyecto>-frontend`, o uno solo) con `main`
-   como única rama permanente.
+1. Crea los repos con `main` como única rama permanente. Cuántos repos (uno, back y front,
+   o más) también se decide con el desarrollador según la arquitectura elegida.
 2. Genera el `CLAUDE.md` de cada repo con `references/plantillas/claude-md.md`. Debe
    resumir lo que el agente necesita y enlazar a `../docs` para el detalle. No copies los
    documentos enteros.

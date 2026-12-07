@@ -28,13 +28,13 @@ Estos umbrales se configuran tal cual en el CI. Si se cambian aquí, se cambian 
 
 | Métrica | Umbral | Herramienta | Dónde se exige |
 |---|---|---|---|
-| Pruebas | 100 % en verde | <Vitest/Jest> | CI, check obligatorio |
+| Pruebas | 100 % en verde | <framework de pruebas> | CI, check obligatorio |
 | Cobertura de servicios/lógica | ≥ 80 % | <...> + SonarCloud | Quality gate |
-| Mutation score (archivos de lógica cambiados) | ≥ 75 % | Stryker | CI, check obligatorio |
+| Mutation score (archivos de lógica cambiados) | ≥ 75 % | <herramienta de mutación del stack> | CI, check obligatorio |
 | Complejidad ciclomática por función | ≤ 10 | SonarCloud | Quality gate |
 | Duplicación | < 5 % | SonarCloud | Quality gate |
 | Carriles (pruebas solo en commits `test:`) | 0 violaciones | Job `pruebas-protegidas` | CI, check obligatorio |
-| Vulnerabilidades altas o críticas en dependencias | 0 | `npm audit` / Dependabot | CI y auditoría final |
+| Vulnerabilidades altas o críticas en dependencias | 0 | <auditor de dependencias del stack> / Dependabot | CI y auditoría final |
 
 Definición de terminado de un paquete: criterios aprobados, pruebas en verde, umbrales
 cumplidos, documentación de API completa, PR mezclado en `main` y fila de Notion en Hecho.
