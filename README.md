@@ -21,6 +21,8 @@ flowchart LR
 
 ## Ideas centrales
 
+- **Stack decidido por la persona.** El agente analiza y sugiere; quien lleva el proyecto
+  elige y queda en un ADR.
 - **Documentar para no improvisar, sin escribir de más.** Cada artefacto existe una sola
   vez: los ADR en Markdown, la EDT y el cronograma en Notion, la API en OpenAPI generado
   desde el código y los diagramas como código (Mermaid o Archify). Está alineado con la
@@ -32,7 +34,7 @@ flowchart LR
   hook y un job del CI hacen cumplir esos carriles.
 - **Contextos separados.** El arquitecto coordina y es el único que habla con el
   desarrollador. Cada subagente recibe solo lo que necesita.
-- **Calidad medida en el CI.** Cobertura, mutación con Stryker, complejidad y duplicación
+- **Calidad medida en el CI.** Cobertura, mutación, complejidad y duplicación
   con SonarCloud, y vulnerabilidades en dependencias. Son checks obligatorios para
   mezclar en `main`.
 - **Git simple.** Solo `main`, una rama por paquete, PR con mezcla por rebase, Conventional
@@ -69,15 +71,24 @@ organización lo permite:
 | Claude Code | Arquitecto y subagentes, hooks, worktrees | Sí, para `proyecto-desarrollo` |
 | GitHub + GitHub Actions | PR, checks obligatorios, auto-merge | Sí |
 | SonarCloud | Quality gate | Recomendada |
-| Stryker | Pruebas de mutación | Recomendada |
+| Herramienta de mutación del stack | Stryker, PIT, mutmut, cargo-mutants, etc. | Recomendada |
 | Notion (conector MCP) | EDT y cronograma | Recomendada; se puede cambiar por otro tablero |
 | Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |
 | Archify | Diagramas visuales | Opcional |
 | Figma (conector MCP) | Wireframes | Opcional |
 
-Las plantillas vienen pensadas para proyectos en TypeScript (Node, NestJS, React, React
-Native). Para otro stack hay que ajustar los comandos de los agentes, los patrones del hook
-y el CI. Los marcadores `<ASÍ>` indican qué completar.
+### El stack lo eliges tú
+
+Las skills no imponen lenguaje, framework, base de datos ni hosting. En la fase de
+arquitectura, el agente analiza el problema, las restricciones y lo que sabe el equipo,
+propone dos o tres opciones con sus ventajas y desventajas, y **la persona decide**. La
+decisión queda registrada en un ADR.
+
+Los nombres de tecnologías que aparecen en las plantillas son solo ejemplos. Los archivos
+de configuración (`assets/`) traen un ejemplo para JavaScript/TypeScript, y
+[`configuracion.md`](skills/proyecto-desarrollo/references/configuracion.md) tiene la
+tabla de equivalencias para Python, Java, .NET, Go, Rust y PHP. Los marcadores `<ASÍ>`
+indican qué completar.
 
 ## Estructura
 
