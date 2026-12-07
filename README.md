@@ -1,0 +1,100 @@
+# Flujo de proyectos de software con agentes
+
+Tres skills para Claude que llevan un proyecto de software desde la idea hasta la entrega:
+planeación con documentación justa, desarrollo con agentes aislados y pruebas primero, y
+una auditoría final de seguridad y calidad.
+
+```mermaid
+flowchart LR
+    A[proyecto-inicio<br/>requisitos, dominio,<br/>arquitectura, plan] --> B[proyecto-desarrollo<br/>arquitecto + tester,<br/>implementador, revisor]
+    B --> C[proyecto-auditoria<br/>seguridad, pruebas,<br/>RNF, cierre]
+    C -- hallazgos como paquetes fix/ --> B
+```
+
+## Las skills
+
+| Skill | Cuándo se usa | Qué produce |
+|---|---|---|
+| [`proyecto-inicio`](skills/proyecto-inicio/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en Notion; un `CLAUDE.md` por repo |
+| [`proyecto-desarrollo`](skills/proyecto-desarrollo/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
+| [`proyecto-auditoria`](skills/proyecto-auditoria/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
+
+## Ideas centrales
+
+- **Documentar para no improvisar, sin escribir de más.** Cada artefacto existe una sola
+  vez: los ADR en Markdown, la EDT y el cronograma en Notion, la API en OpenAPI generado
+  desde el código y los diagramas como código (Mermaid o Archify). Está alineado con la
+  Guía del PMBOK, 8.ª edición, y adaptado a proyectos pequeños
+  ([mapeo](skills/proyecto-inicio/references/pmbok8.md)).
+- **Las pruebas son la especificación.** Un agente `tester` escribe criterios y pruebas en
+  su propio worktree, sin ver la implementación. Un `implementador` escribe el código hasta
+  que pasen, sin poder tocarlas. Un `revisor` de solo lectura busca lo que se escapa. Un
+  hook y un job del CI hacen cumplir esos carriles.
+- **Contextos separados.** El arquitecto coordina y es el único que habla con el
+  desarrollador. Cada subagente recibe solo lo que necesita.
+- **Calidad medida en el CI.** Cobertura, mutación con Stryker, complejidad y duplicación
+  con SonarCloud, y vulnerabilidades en dependencias. Son checks obligatorios para
+  mezclar en `main`.
+- **Git simple.** Solo `main`, una rama por paquete, PR con mezcla por rebase, Conventional
+  Commits en español con cuerpo «Por qué / Qué cambió / Cómo se probó» y sin coautoría de
+  la IA.
+- **Disciplina de código.** Las reglas del implementador y del arquitecto adaptan
+  [ub-mode](https://github.com/unclebob/ub-mode) de Robert C. Martin: el cambio más
+  pequeño, arreglar causas y no síntomas, cuestionar la premisa cuando dos arreglos fallan
+  igual, y refactorizar solo en verde.
+
+## Instalación
+
+### Claude Code
+Copia las carpetas de `skills/` a tu carpeta de skills: la personal
+(`~/.claude/skills/`) o la del proyecto (`.claude/skills/`).
+
+```bash
+git clone https://github.com/wfgp12/flujo-proyectos-agentes.git
+cp -r flujo-proyectos-agentes/skills/* ~/.claude/skills/
+```
+
+### Claude (web, escritorio o móvil)
+Genera los paquetes y súbelos como skills desde la configuración de Claude, si tu plan u
+organización lo permite:
+
+```bash
+./scripts/empaquetar.sh   # crea dist/<skill>.skill
+```
+
+## Requisitos y herramientas
+
+| Herramienta | Para qué | Obligatoria |
+|---|---|---|
+| Claude Code | Arquitecto y subagentes, hooks, worktrees | Sí, para `proyecto-desarrollo` |
+| GitHub + GitHub Actions | PR, checks obligatorios, auto-merge | Sí |
+| SonarCloud | Quality gate | Recomendada |
+| Stryker | Pruebas de mutación | Recomendada |
+| Notion (conector MCP) | EDT y cronograma | Recomendada; se puede cambiar por otro tablero |
+| Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |
+| Archify | Diagramas visuales | Opcional |
+| Figma (conector MCP) | Wireframes | Opcional |
+
+Las plantillas vienen pensadas para proyectos en TypeScript (Node, NestJS, React, React
+Native). Para otro stack hay que ajustar los comandos de los agentes, los patrones del hook
+y el CI. Los marcadores `<ASÍ>` indican qué completar.
+
+## Estructura
+
+```
+skills/
+├── proyecto-inicio/       SKILL.md + references/ (plantillas de docs, Notion, PMBOK 8)
+├── proyecto-desarrollo/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
+│                          configuración) + assets/ (agentes, hook, settings.json, ci.yml)
+└── proyecto-auditoria/    SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
+scripts/empaquetar.sh      Genera los .skill para subirlos a Claude
+```
+
+## Contribuir
+
+Los issues y PR son bienvenidos, sobre todo con lecciones aprendidas al usar el flujo en
+otros stacks. Los commits siguen las mismas reglas que proponen las skills.
+
+## Licencia
+
+[MIT](LICENSE)
