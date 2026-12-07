@@ -1,0 +1,108 @@
+# Copiar a .github/workflows/ci.yml y ajustar las tres variables de entorno de abajo.
+# Los nombres de los jobs son los checks obligatorios de la regla de protección de main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: 22
+  # Pruebas y criterios: deben coincidir con PROTEGIDAS en .claude/hooks/guardia-pruebas.mjs
+  PATRON_PROTEGIDAS: '(\.(spec|test)\.[cm]?[jt]sx?$|(^|/)__tests__/|^test/|^e2e/|^criterios/[^_])'
+  # Código de producción
+  PATRON_PRODUCCION: '^(src|app|lib|components)/'
+  # Archivos que Stryker no muta (deben coincidir con "mutate" de stryker.config.json)
+  EXCLUIR_MUTACION: '\.(spec|test)\.|/dto/|\.schema\.ts$|\.module\.ts$|\.controller\.ts$|^src/main\.ts$'
+
+jobs:
+  build-y-analisis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # SonarCloud necesita el historial
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:cov
+      - name: Dependencias sin vulnerabilidades altas
+        run: npm audit --omit=dev --audit-level=high
+      - uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  # Cada commit del PR respeta su carril: pruebas y criterios solo en commits "test:",
+  # y un commit "test:" no trae código de producción.
+  pruebas-protegidas:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revisar los commits del PR
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          errores=0
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            asunto=$(git log -1 --format=%s "$sha")
+            archivos=$(git diff-tree --no-commit-id --name-only -r "$sha")
+            pruebas=$(echo "$archivos" | grep -E "$PATRON_PROTEGIDAS" || true)
+            codigo=$(echo "$archivos" | grep -E "$PATRON_PRODUCCION" | grep -vE "$PATRON_PROTEGIDAS" || true)
+            if [[ "$asunto" =~ ^test(\(.*\))?!?: ]]; then
+              if [ -n "$codigo" ]; then
+                echo "::error::$sha \"$asunto\" es test: pero toca código de producción:"; echo "$codigo"; errores=1
+              fi
+            elif [ -n "$pruebas" ]; then
+              echo "::error::$sha \"$asunto\" toca pruebas o criterios sin ser test::"; echo "$pruebas"; errores=1
+            fi
+            cuerpo=$(git log -1 --format=%B "$sha")
+            if echo "$cuerpo" | grep -qiE 'Co-Authored-By|Generated with \[?Claude'; then
+              echo "::error::$sha lleva firma de coautor o de Claude"; errores=1
+            fi
+          done
+          exit $errores
+
+  # Mutación solo sobre los archivos de lógica que cambiaron en el PR.
+  mutacion:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: reports/stryker-incremental.json
+          key: stryker-${{ github.base_ref }}-${{ github.run_id }}
+          restore-keys: stryker-${{ github.base_ref }}-
+      - name: Mutar los archivos cambiados
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          archivos=$(git diff --name-only --diff-filter=AMR "$BASE...HEAD" \
+            | grep -E "$PATRON_PRODUCCION" | grep -E '\.[cm]?[jt]sx?$' \
+            | grep -vE "$EXCLUIR_MUTACION" | paste -sd, - || true)
+          if [ -z "$archivos" ]; then echo "No hay archivos de lógica que mutar."; exit 0; fi
+          echo "Mutando: $archivos"
+          npx stryker run --mutate "$archivos"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-mutacion
+          path: reports/mutation
+          if-no-files-found: ignore
