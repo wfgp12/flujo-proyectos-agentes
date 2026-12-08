@@ -1,0 +1,105 @@
+# Software project workflow with agents
+
+[Español](README.md) · **English**
+
+Three Claude skills that take a software project from idea to delivery: planning with just
+enough documentation, development with isolated agents and tests first, and a final
+security and quality audit.
+
+```mermaid
+flowchart LR
+    A[project-kickoff<br/>requirements, domain,<br/>architecture, plan] --> B[project-development<br/>architect + tester,<br/>implementer, reviewer]
+    B --> C[project-audit<br/>security, tests,<br/>NFRs, closure]
+    C -- findings as fix/ packages --> B
+```
+
+## The skills
+
+| Skill | When to use it | What it produces |
+|---|---|---|
+| [`project-kickoff`](skills-en/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in Notion; a `CLAUDE.md` per repo |
+| [`project-development`](skills-en/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
+| [`project-audit`](skills-en/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
+
+The Spanish originals are in [`skills/`](skills) (`proyecto-inicio`,
+`proyecto-desarrollo`, `proyecto-auditoria`). Both sets have the same content; install the
+one in your language. They have different names, so they can also coexist.
+
+## Core ideas
+
+- **You choose the stack.** The agent analyzes and suggests options with trade-offs; the
+  person running the project decides, and it is recorded in an ADR.
+- **Document so you don't improvise, without writing more than needed.** Each artifact
+  exists once: ADRs in Markdown, the WBS and schedule in Notion, the API in OpenAPI
+  generated from the code and diagrams as code (Mermaid or Archify). Aligned with the PMBOK
+  Guide, 8th edition, tailored to small projects
+  ([mapping](skills-en/project-kickoff/references/pmbok8.md)).
+- **Tests are the specification.** A `tester` agent writes criteria and tests in its own
+  worktree, without seeing the implementation. An `implementer` writes the code until they
+  pass, without being able to touch them. A read-only `reviewer` looks for what slips
+  through. A hook and a CI job enforce those lanes.
+- **Separate contexts.** The architect coordinates and is the only one that talks to the
+  developer. Each subagent receives only what it needs.
+- **Quality measured in the CI.** Coverage, mutation, complexity and duplication with
+  SonarCloud, and dependency vulnerabilities. They are required checks to merge into
+  `main`.
+- **Simple git.** Only `main`, one branch per package, PRs merged by rebase, Conventional
+  Commits with a "Why / What changed / How it was tested" body and no AI co-authorship.
+- **Lessons learned along the way.** The architects log what the process taught them while
+  developing; the audit closes the project from that log.
+- **Code discipline.** The implementer's and architect's rules adapt Robert C. Martin's
+  [ub-mode](https://github.com/unclebob/ub-mode): the smallest change, fix causes not
+  symptoms, attack the premise when two fixes fail the same way, and refactor only on
+  green.
+
+## Installation
+
+### Claude Code
+Copy the folders from `skills-en/` into your skills folder: the personal one
+(`~/.claude/skills/`) or the project one (`.claude/skills/`).
+
+```bash
+git clone https://github.com/wfgp12/flujo-proyectos-agentes.git
+cp -r flujo-proyectos-agentes/skills-en/* ~/.claude/skills/
+```
+
+### Claude (web, desktop or mobile)
+Build the packages and upload them as skills from Claude's settings, if your plan or
+organization allows it. They are also attached to each
+[release](https://github.com/wfgp12/flujo-proyectos-agentes/releases).
+
+```bash
+./scripts/empaquetar.sh   # creates dist/<skill>.skill
+```
+
+## Requirements and tools
+
+| Tool | What for | Required |
+|---|---|---|
+| Claude Code | Architect and subagents, hooks, worktrees | Yes, for `project-development` |
+| GitHub + GitHub Actions | PRs, required checks, auto-merge | Yes |
+| SonarCloud | Quality gate | Recommended |
+| Your stack's mutation tool | Stryker, PIT, mutmut, cargo-mutants, etc. | Recommended |
+| Notion (MCP connector) | WBS and schedule | Recommended; can be replaced by another board |
+| Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
+| Archify | Visual diagrams | Optional |
+| Figma (MCP connector) | Wireframes | Optional |
+
+The configuration files in `assets/` come with a JavaScript/TypeScript example, and
+[`setup.md`](skills-en/project-development/references/setup.md) has the equivalents for
+Python, Java, .NET, Go, Rust and PHP. `<LIKE_THIS>` placeholders show what to fill in.
+
+## A real example
+
+The workflow came out of [Aequo](https://github.com/wfgp12/aequo-finance), a personal
+finance app built with this process: more than 4,500 automated tests across backend and
+frontend, more than 100 PRs and 15 documented architecture decisions.
+
+## Contributing
+
+Issues and PRs are welcome, especially lessons learned from using the workflow on other
+stacks. Commits follow the same rules the skills propose.
+
+## License
+
+[MIT](LICENSE)

@@ -1,5 +1,7 @@
 # Flujo de proyectos de software con agentes
 
+**Español** · [English](README.en.md)
+
 Tres skills para Claude que llevan un proyecto de software desde la idea hasta la entrega:
 planeación con documentación justa, desarrollo con agentes aislados y pruebas primero, y
 una auditoría final de seguridad y calidad.
@@ -18,6 +20,9 @@ flowchart LR
 | [`proyecto-inicio`](skills/proyecto-inicio/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en Notion; un `CLAUDE.md` por repo |
 | [`proyecto-desarrollo`](skills/proyecto-desarrollo/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
 | [`proyecto-auditoria`](skills/proyecto-auditoria/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
+
+La versión en inglés está en [`skills-en/`](skills-en) (`project-kickoff`,
+`project-development`, `project-audit`), con el mismo contenido.
 
 ## Ideas centrales
 
@@ -40,6 +45,8 @@ flowchart LR
 - **Git simple.** Solo `main`, una rama por paquete, PR con mezcla por rebase, Conventional
   Commits en español con cuerpo «Por qué / Qué cambió / Cómo se probó» y sin coautoría de
   la IA.
+- **Lecciones en el camino.** Los arquitectos anotan lo que el proceso les enseña mientras
+  desarrollan; la auditoría cierra el proyecto a partir de ese registro.
 - **Disciplina de código.** Las reglas del implementador y del arquitecto adaptan
   [ub-mode](https://github.com/unclebob/ub-mode) de Robert C. Martin: el cambio más
   pequeño, arreglar causas y no síntomas, cuestionar la premisa cuando dos arreglos fallan
@@ -58,7 +65,8 @@ cp -r flujo-proyectos-agentes/skills/* ~/.claude/skills/
 
 ### Claude (web, escritorio o móvil)
 Genera los paquetes y súbelos como skills desde la configuración de Claude, si tu plan u
-organización lo permite:
+organización lo permite. También vienen adjuntos en cada
+[release](https://github.com/wfgp12/flujo-proyectos-agentes/releases):
 
 ```bash
 ./scripts/empaquetar.sh   # crea dist/<skill>.skill
@@ -98,8 +106,15 @@ skills/
 ├── proyecto-desarrollo/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
 │                          configuración) + assets/ (agentes, hook, settings.json, ci.yml)
 └── proyecto-auditoria/    SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
-scripts/empaquetar.sh      Genera los .skill para subirlos a Claude
+skills-en/                 Las mismas tres skills en inglés: project-kickoff, project-development, project-audit
+scripts/empaquetar.sh      Genera los .skill (español e inglés) para subirlos a Claude
 ```
+
+## Un ejemplo real
+
+El flujo salió de [Aequo](https://github.com/wfgp12/aequo-finance), una app de finanzas
+personales construida con este proceso: más de 4.500 pruebas automatizadas entre backend y
+frontend, más de 100 PR y 15 decisiones de arquitectura documentadas.
 
 ## Contribuir
 
