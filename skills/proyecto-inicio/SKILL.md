@@ -187,9 +187,9 @@ Usa `references/plantillas/05-plan.md` y `references/notion-edt.md`.
   `erDiagram`, `sequenceDiagram`, `flowchart` y `classDiagram`. Se versiona, se revisa en
   el PR y GitHub lo muestra.
 - **Archify** sirve para diagramas de arquitectura, ERD, secuencia, flujo y ciclo de vida
-  con mejor acabado visual o generados a partir del código. Si no está instalado, sugiere:
-  `npx -y skills@latest add https://archify.si --skill archify --agent claude-code --global --copy --yes`.
-  Guarda su fuente en `docs/diagramas/` y enlaza la exportación desde el Markdown. Su
+  con mejor acabado visual o generados a partir del código. Si no está instalado, remite al
+  desarrollador a sus instrucciones oficiales en https://tt-a1i.github.io/archify/ en vez de
+  adivinar un comando. Guarda su fuente en `docs/diagramas/` y enlaza la exportación desde el Markdown. Su
   página no menciona C4, así que el C4 se queda en Mermaid.
 - Todo diagrama usa fondo claro, porque los documentos son blancos.
 
