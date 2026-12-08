@@ -55,8 +55,9 @@ arquitecto del otro repo.
 6. **Refuerzo.** Si quedan mutantes sobrevivientes o falta cobertura, el reporte va al
    `tester`, nunca al implementador, y su arreglo va en un commit `test:` aparte.
 7. **Cierre.** Limpieza de ramas, fila de Notion en Hecho con el enlace al PR,
-   `ESTADO-<repo>.md` actualizado, aviso al otro arquitecto y reporte de 5 líneas al
-   desarrollador.
+   `ESTADO-<repo>.md` actualizado, aviso al otro arquitecto, reporte de 6 líneas al
+   desarrollador y, si pasó algo que deje lección, una entrada en
+   `../coordinacion/lecciones.md`.
 
 **Lo que siempre aprueba el desarrollador:** los criterios y sus decisiones; las pruebas
 en rojo; todo lo que salga del alcance, sea destructivo o agregue o cambie dependencias o
@@ -83,6 +84,16 @@ Las reglas completas están en `references/git.md`. En resumen:
 - Se mezcla con **rebase**, para que los commits pequeños lleguen a `main` tal cual y el
   historial cuente qué se hizo en cada paso. La descripción del PR resume el paquete.
 
+## Lecciones aprendidas
+
+Los arquitectos llevan `../coordinacion/lecciones.md` (o `docs/lecciones.md` si hay un solo
+repo) durante el desarrollo, no al final. Una línea por hecho, con su fuente, cada vez que
+una compuerta atrapa algo importante o se le escapa algo, un desacuerdo se repite, una
+regla de CLAUDE.md o de un agente estorba o falta, el diseño, un RF o un contrato no
+alcanzan y hay que decidir sobre la marcha, o algo toma mucho más de lo esperado. La skill
+`proyecto-auditoria` parte de ese archivo para el cierre. El formato y las categorías están
+en `references/coordinacion.md`.
+
 ## Graphify
 
 Si el conector de Graphify está disponible, cada rol lo usa para ubicar código en vez de
@@ -104,7 +115,7 @@ obligatorios, mutación, SonarCloud y Graphify. Si hay dos repos, también la ca
 | `references/rol-arquitecto.md` | Cómo trabaja el arquitecto, qué lee al arrancar, cómo reporta |
 | `references/git.md` | Ramas, commits, PR, mezcla y limpieza |
 | `references/graphify.md` | Uso de Graphify por rol |
-| `references/coordinacion.md` | Back ↔ front: contratos, estado, traspasos |
+| `references/coordinacion.md` | Back ↔ front: contratos, estado, traspasos, lecciones |
 | `references/configuracion.md` | Puesta en marcha de un repo |
 | `assets/agents/tester.md`, `implementador.md`, `revisor.md` | Definiciones de subagente para copiar a `.claude/agents/` |
 | `assets/criterios-plantilla.md` | Copiar a `criterios/_plantilla.md` |

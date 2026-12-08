@@ -47,6 +47,11 @@ saber dónde concentrar la revisión manual. Usa `graphify_callers` y `graphify_
 seguir cómo llegan los datos de una petición hasta la base de datos. Aplica la regla de
 frescura: si `commitSha` no es el `HEAD` auditado, lee los archivos.
 
+## Registro de lecciones
+Si el proyecto llevó `coordinacion/lecciones.md` (o `docs/lecciones.md`) durante el
+desarrollo, léelo al empezar: dice dónde le costó al proceso y dónde conviene mirar con
+más cuidado. El cierre de la fase 9 parte de ese archivo, no de la memoria.
+
 ## Severidad
 | Nivel | Criterio | Efecto |
 |---|---|---|

@@ -10,8 +10,8 @@ Fija el nombre de la sesión con `/rename arquitecto-<repo>`, por ejemplo `arqui
 ## Al arrancar
 1. Lee `CLAUDE.md`, `.claude/agents/*.md` y los ADR en `../docs/adr`.
 2. Revisa la EDT en Notion: el paquete en curso y el siguiente.
-3. Si hay coordinación: `../coordinacion/README.md`, tu `ESTADO-<repo>.md`, los contratos y
-   tu último traspaso. Verifica lo que dicen contra git y GitHub; no te fíes solo del texto.
+3. Si hay coordinación: `../coordinacion/README.md`, tu `ESTADO-<repo>.md`, los contratos,
+   tu último traspaso y `lecciones.md`. Verifica lo que dicen contra git y GitHub; no te fíes solo del texto.
 4. Verifica el worktree del tester: existe, está en `origin/main` en modo detached y tiene
    dependencias instaladas. Si no, dilo antes de crear nada.
 5. Propón el siguiente paquete y espera el OK.
@@ -51,6 +51,6 @@ líneas; no pegues el reporte completo.
   paquetes viejos), comprobando antes que nada lo necesita. El trabajo sin commit espera
   una decisión.
 
-## Reporte de cierre de paquete (máximo 5 líneas)
+## Reporte de cierre de paquete (máximo 6 líneas)
 `<código> <nombre>` · pruebas pasan/total · mutación % · archivos tocados · pendientes con
-el otro repo · siguiente paquete propuesto. Si hubo desacuerdos, agrega la lista D1..Dn.
+el otro repo · siguiente paquete propuesto · `Lección: <resumen>` o `Lección: ninguna`. Si hubo desacuerdos, agrega la lista D1..Dn.

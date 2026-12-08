@@ -75,7 +75,8 @@ Estimado frente a real, por módulo, con datos de Notion.
 | Qué pasó | Por qué | Qué hacer distinto la próxima vez |
 |---|---|---|
 
-Incluye las del proceso con agentes: qué compuerta atrapó más problemas, qué
+Parte del registro de lecciones llevado durante el desarrollo y agrega las del proceso con
+agentes: qué compuerta atrapó más problemas, qué
 desacuerdos se repitieron, dónde se perdió tiempo. Propón cambios concretos a las skills
 `proyecto-inicio`, `proyecto-desarrollo` o `proyecto-auditoria`.
 
