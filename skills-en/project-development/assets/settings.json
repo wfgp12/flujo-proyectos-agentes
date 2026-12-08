@@ -1,0 +1,87 @@
+{
+  "crossSessionInbound": "accept",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/test-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "additionalDirectories": ["../coordination", "../REPO-tester"],
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npm run *)",
+      "Bash(npx vitest *)",
+      "Bash(npx jest *)",
+      "Bash(npx stryker run *)",
+      "Bash(npx tsc *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git rev-parse *)",
+      "Bash(git fetch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin feature/*)",
+      "Bash(git push origin fix/*)",
+      "Bash(git push origin docs/*)",
+      "Bash(git push origin chore/*)",
+      "Bash(git push -u origin feature/*)",
+      "Bash(git push -u origin fix/*)",
+      "Bash(git push -u origin docs/*)",
+      "Bash(git push -u origin chore/*)",
+      "Bash(git push origin --delete feature/*)",
+      "Bash(git push origin --delete fix/*)",
+      "Bash(git pull *)",
+      "Bash(git switch *)",
+      "Bash(git branch *)",
+      "Bash(git -C * status *)",
+      "Bash(git -C * diff *)",
+      "Bash(git -C * log *)",
+      "Bash(git -C * fetch *)",
+      "Bash(git -C * add *)",
+      "Bash(git -C * commit *)",
+      "Bash(git -C * push origin feature/*)",
+      "Bash(git -C * push -u origin feature/*)",
+      "Bash(git -C * switch *)",
+      "Bash(git -C * rev-parse *)",
+      "Bash(gh pr *)",
+      "Bash(gh run *)",
+      "mcp__ccd_pr__get_status",
+      "mcp__ccd_pr__bind_pr",
+      "mcp__ccd_pr__set_monitor",
+      "mcp__ccd_pr__set_auto_merge"
+    ],
+    "ask": [
+      "Bash(git worktree *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm ci)",
+      "Bash(npm uninstall *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git -C * push --force*)",
+      "Bash(git -C * push -f*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(git push origin --delete main*)",
+      "Bash(git push origin :main*)",
+      "Bash(git branch -D main*)",
+      "Bash(git config user.*)",
+      "Bash(git commit --author*)"
+    ]
+  }
+}

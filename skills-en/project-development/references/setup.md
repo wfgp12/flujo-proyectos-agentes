@@ -1,0 +1,87 @@
+# Setting up a repo
+
+Done once per repo, as a package of WBS module 0. Actions that install dependencies,
+create worktrees or change GitHub settings are approved by the developer.
+
+## 0. Tools for the chosen stack
+
+The files in `assets/` come with JavaScript/TypeScript examples. If the stack is different,
+change the agents' commands, the hook's `PROTECTED` patterns, the CI variables and the
+`settings.json` permissions to the equivalent tools. Confirm with the developer any that
+aren't clear and check on the web that they are still maintained.
+
+| Stack | Tests | Mutation | Dependency audit | Where tests live |
+|---|---|---|---|---|
+| JavaScript / TypeScript | Vitest, Jest, Playwright | Stryker | `npm audit`, OSV-Scanner | `*.spec.ts`, `*.test.tsx`, `__tests__/`, `test/` |
+| Python | pytest | mutmut, Cosmic Ray | `pip-audit` | `tests/`, `test_*.py` |
+| Java / Kotlin | JUnit, Kotest | PIT (pitest) | OWASP Dependency-Check | `src/test/` |
+| C# / .NET | xUnit, NUnit | Stryker.NET | `dotnet list package --vulnerable` | `*.Tests` projects |
+| Go | `go test` | gremlins | `govulncheck` | `*_test.go` |
+| Rust | `cargo test` | cargo-mutants | `cargo audit` | `tests/`, `mod tests` modules |
+| PHP | PHPUnit, Pest | Infection | `composer audit` | `tests/` |
+
+In Go and Rust unit tests can live in the same file as the code. If so, a path-based hook
+can't separate the lanes: agree with the developer to keep tests in separate files or
+folders, or let the CI job be the only guard.
+
+## 1. Repo and `main` protection
+- `main` is the default branch and the only permanent one.
+- Configure GitHub as described in "GitHub settings" in `git.md`: rebase-only merges,
+  automatic branch deletion, auto-merge, and a rule for `main` with required PRs, required
+  checks, linear history and no force pushes.
+- Check the author: `git config user.name` and `user.email` must be the developer's. Don't
+  change them.
+
+## 2. Claude Code files
+```
+.claude/
+├── agents/tester.md, implementer.md, reviewer.md   ← assets/agents/, with the <PLACEHOLDERS> filled in
+├── hooks/test-guard.mjs                            ← assets/hooks/
+└── settings.json                                   ← assets/settings.json (change REPO-tester)
+criteria/_template.md                               ← assets/criteria-template.md
+```
+- Adjust the hook's `PROTECTED` to where tests live in that stack.
+- Fill the agents' placeholders with the repo's real commands and patterns: one example
+  file per pattern, not generic descriptions.
+- Test the hook before moving on: the implementer can't edit a test, the tester can't edit
+  code and nobody else can write in the tester's worktree.
+
+## 3. Tester worktree
+```bash
+git worktree add --detach ../<repo>-tester origin/main
+cd ../<repo>-tester && <dependency install command>
+```
+The tester only writes there. For each package, the architect creates the branch in that
+worktree: `git -C ../<repo>-tester switch -c feature/<package> origin/main`. After the
+`test:` commit it puts it back on `origin/main` in detached mode, because git doesn't allow
+the same branch to be checked out in two folders.
+
+## 4. Quality in the CI
+- Copy `assets/ci.yml` to `.github/workflows/ci.yml` and adjust the environment variables
+  to the repo's patterns.
+- Minimum repo commands, as scripts or make targets: lint, build, tests, tests with
+  coverage and mutation.
+- **Mutation:** limit what gets mutated to logic (services, utilities, adapters; not DTOs,
+  schemas, modules or screens) and set the plan's break threshold. In Stryker, for example:
+  `"thresholds": { "high": 85, "low": 75, "break": 75 }` and `incremental: true`.
+- **SonarCloud:** `sonar-project.properties`, the `SONAR_TOKEN` secret and a quality gate
+  with coverage ≥ 80 % on new code, duplication < 5 %, complexity ≤ 10 per function and no
+  unreviewed vulnerability or hotspot.
+- **Dependabot** for the stack's package manager and for GitHub Actions, weekly.
+- Optional: a nightly full mutation run (scheduled workflow) to track the trend.
+
+## 5. Graphify
+- Connect the repo in Graphify and confirm it is indexed with `list_repositories`.
+- Add a line to `CLAUDE.md`: "To locate code use Graphify before reading whole files; see
+  the `commitSha` rule in the `project-development` skill".
+
+## 6. Coordination (only with more than one repo)
+- Create `../coordination/` as described in `coordination.md`.
+- Write `coordination/PROMPT-architect-<repo>.md` to open the sessions.
+
+## 7. Final check
+Open a test PR (`chore: set up the development workflow`) and confirm:
+- The three checks run and are required.
+- A commit that mixes a test and code fails in `protected-tests`.
+- Rebase auto-merge works and the branch is deleted automatically.
+- The commit on `main` has only the developer as author.
