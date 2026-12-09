@@ -46,8 +46,9 @@ Veredicto: **Apto / Apto con condiciones / No apto**. <Una o dos frases.>
 ```
 
 ## 2. Seguimiento
-- Cada hallazgo crítico o alto se registra como paquete `fix/` en Notion, en el módulo de
-  cierre, con el ID H-nn.
+- Cada hallazgo crítico o alto se registra como paquete `fix/` en la EDT (donde indique el
+  bloque `gestion`), en el módulo de cierre, con el ID H-nn. Con GitHub Projects es un
+  issue con la etiqueta `auditoria`, y el PR que lo arregla lo cierra.
 - Cuando se mezcla el arreglo, se reaudita solo ese punto y se marca resuelto en el informe
   con el enlace al PR.
 - La entrega procede cuando no queda ningún crítico ni alto abierto.
@@ -69,7 +70,8 @@ Veredicto: **Apto / Apto con condiciones / No apto**. <Una o dos frases.>
 <Tabla de métricas del último informe de auditoría.>
 
 ## Cronograma y esfuerzo
-Estimado frente a real, por módulo, con datos de Notion.
+Estimado frente a real, por módulo, con los datos de la EDT (fechas planeadas frente a
+fechas de cierre de los paquetes o de los PR).
 
 ## Lecciones aprendidas
 | Qué pasó | Por qué | Qué hacer distinto la próxima vez |

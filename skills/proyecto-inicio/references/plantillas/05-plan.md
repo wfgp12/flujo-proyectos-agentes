@@ -2,8 +2,9 @@
 
 Versión: 1.0 · Estado: Borrador
 
-La EDT, su diccionario, el cronograma y el avance viven en Notion:
-**<enlace a la base «<Proyecto>: seguimiento de la EDT»>**. Este documento no los repite.
+La EDT, su diccionario, el cronograma y el avance viven en
+**<`docs/plan/edt.md` | enlace a la base de Notion | enlace al GitHub Project>**, según la
+configuración de gestión (ADR-<nnnn>). Este documento no los repite.
 
 ## 1. Enfoque y ciclo de vida
 <Incremental por módulos; cada módulo cierra con sus pruebas antes del siguiente. Orden de
@@ -37,7 +38,7 @@ Estos umbrales se configuran tal cual en el CI. Si se cambian aquí, se cambian 
 | Vulnerabilidades altas o críticas en dependencias | 0 | <auditor de dependencias del stack> / Dependabot | CI y auditoría final |
 
 Definición de terminado de un paquete: criterios aprobados, pruebas en verde, umbrales
-cumplidos, documentación de API completa, PR mezclado en `main` y fila de Notion en Hecho.
+cumplidos, documentación de API completa, PR mezclado en `main` y paquete en Hecho en la EDT.
 
 ## 5. Comunicaciones
 | Qué | Quién → quién | Canal | Cuándo |
@@ -49,8 +50,7 @@ cumplidos, documentación de API completa, PR mezclado en `main` y fila de Notio
 con su recomendación y el desarrollador resuelve.
 
 ## 6. Gestión de cambios
-Un cambio de alcance se registra en `02-requisitos.md` (control de cambios), en la EDT de
-Notion y, si afecta la arquitectura o una regla central, con un ADR.
+Un cambio de alcance se registra en `02-requisitos.md` (control de cambios), en la EDT y, si afecta la arquitectura o una regla central, con un ADR.
 
 ## Control de cambios
 | Versión | Fecha | Cambio |

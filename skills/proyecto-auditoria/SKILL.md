@@ -63,7 +63,8 @@ más cuidado. El cierre de la fase 9 parte de ese archivo, no de la memoria.
 ## Resultado
 - `docs/auditoria/<fecha>/informe.md` con la plantilla de `references/informe.md`.
 - Las salidas de las herramientas en la misma carpeta, sin secretos: redáctalos.
-- Una fila en Notion por cada hallazgo crítico o alto, como paquete `fix/` en el módulo de
-  cierre.
+- Un paquete `fix/` por cada hallazgo crítico o alto, en el módulo de cierre de la EDT,
+  donde indique el bloque `gestion` del `CLAUDE.md` (repo, Notion o un issue en GitHub
+  Projects).
 - Al terminar el proyecto: `docs/06-cierre.md` con el acta de cierre y las lecciones
   aprendidas.

@@ -12,7 +12,16 @@ skill `proyecto-desarrollo`.
 **Este repositorio:** `<repo>`: <qué es en una línea>.
 **Repositorio hermano:** `<otro repo>` (<qué es>). Comparten solo el contrato de la API.
 **Documentación completa:** `../docs` (acta, requisitos, dominio, arquitectura, plan, `adr/`).
-EDT y avance en Notion: <enlace>.
+EDT y avance: ver el bloque `gestion`.
+
+```yaml
+gestion:
+  notion: <true|false>
+  notion_url: <enlace o vacío>
+  github_projects: <true|false>
+  github_project_url: <enlace o vacío>
+```
+Si ambos son `false`, la EDT vive en `../docs/plan/edt.md`.
 
 ## 1. Qué es <Proyecto>
 <Tres o cuatro líneas: problema, actores, objetivo general, restricción principal.>
@@ -56,5 +65,5 @@ cumplir los carriles.
 - El PR se mezcla solo cuando pasan los checks obligatorios.
 
 ## 10. Roadmap
-<Orden de módulos de la EDT. El estado vive en Notion, no aquí.>
+<Orden de módulos de la EDT. El estado vive donde diga el bloque `gestion`, no aquí.>
 ```

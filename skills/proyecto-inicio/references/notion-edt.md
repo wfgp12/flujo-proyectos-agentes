@@ -1,5 +1,9 @@
 # EDT y cronograma en Notion
 
+Aplica cuando `gestion.notion` está activo (ver `gestion.md`). Si GitHub Projects también
+está activo, esta base guarda solo los paquetes y sus fechas: el estado se actualiza al
+abrir y cerrar cada paquete, y la columna PR se reemplaza por el enlace al issue padre.
+
 La EDT, su diccionario y el cronograma viven en una sola base de datos de Notion,
 «<Proyecto>: seguimiento de la EDT». No se mantiene un `.docx` de diccionario ni un
 `.xlsx` de cronograma. Si hace falta entregarlos, se exportan desde Notion.
@@ -36,6 +40,7 @@ y notas.
   pequeño, una pantalla, una regla. Debe cerrarse en uno o dos ciclos de criterios,
   pruebas e implementación.
 - Separa back y front en paquetes distintos cuando el contrato de API los separa.
+- Estas reglas aplican igual si la EDT vive en el repo o en GitHub Projects.
 - El último módulo es «Despliegue y cierre». Incluye la auditoría (`proyecto-auditoria`) y
   la verificación de RNF.
 
