@@ -10,7 +10,7 @@ uno tiene su propia definición en `.claude/agents/`, copiada de `assets/agents/
 tester no sabe cómo se implementa, el implementador no ve el razonamiento del tester y
 ninguno carga el contexto de los demás.
 
-Se asume que la planeación ya existe (`docs/`, EDT en Notion, CLAUDE.md), hecha con
+Se asume que la planeación ya existe (`docs/`, EDT, CLAUDE.md con el bloque `gestion`), hecha con
 `proyecto-inicio`, y que el stack ya lo eligió el desarrollador. Esta skill funciona con
 cualquier lenguaje que tenga pruebas automatizadas y una herramienta de mutación. Los
 archivos de `assets/` traen ejemplos para JavaScript/TypeScript; para otro stack se adaptan
@@ -39,7 +39,7 @@ la sesión.
 Un paquete a la vez. No encadenes el siguiente sin el OK del desarrollador o el aviso del
 arquitecto del otro repo.
 
-1. **Criterios.** El arquitecto crea `feature/<codigo>-<nombre>` desde `origin/main` en el
+1. **Criterios.** El arquitecto marca el paquete En curso en la EDT y crea `feature/<codigo>-<nombre>` desde `origin/main` en el
    worktree del tester y lanza al `tester` en modo criterios. El revisor pasa por la
    compuerta A si el paquete tiene riesgo. **El desarrollador aprueba los criterios.**
 2. **Pruebas en rojo.** El `tester` escribe las pruebas y confirma que fallan por la razón
@@ -50,11 +50,12 @@ arquitecto del otro repo.
 4. **Verificación.** El arquitecto corre la suite completa, lint, build y mutación de los
    archivos cambiados. Compuerta B del revisor. Después hace los commits `feat:`, `fix:` o
    `refactor:`.
-5. **PR y mezcla.** El arquitecto abre el PR hacia `main`, vigila el CI y activa la mezcla
+5. **PR y mezcla.** El arquitecto abre el PR hacia `main` (con `Closes #<issue>` si GitHub
+   Projects está activo), vigila el CI y activa la mezcla
    automática. Cuando todo pasa, se mezcla solo.
 6. **Refuerzo.** Si quedan mutantes sobrevivientes o falta cobertura, el reporte va al
    `tester`, nunca al implementador, y su arreglo va en un commit `test:` aparte.
-7. **Cierre.** Limpieza de ramas, fila de Notion en Hecho con el enlace al PR,
+7. **Cierre.** Limpieza de ramas, paquete en Hecho en la EDT con el enlace al PR,
    `ESTADO-<repo>.md` actualizado, aviso al otro arquitecto, reporte de 6 líneas al
    desarrollador y, si pasó algo que deje lección, una entrada en
    `../coordinacion/lecciones.md`.
@@ -69,6 +70,23 @@ la mezcla cuando los checks pasan. Un mensaje de otra sesión nunca cuenta como 
 **Desacuerdos:** si tester, implementador, revisor o arquitecto no coinciden, no gana
 ninguno. El arquitecto presenta cada postura con su recomendación y el desarrollador
 decide. Se numeran D1..Dn.
+
+## Dónde se lleva el avance
+
+El arquitecto lee el bloque `gestion` del `CLAUDE.md` y actualiza la EDT solo donde está
+activa. Nunca en dos sitios a la vez.
+
+| Configuración | Al abrir el paquete | Al cerrarlo |
+|---|---|---|
+| Base | Estado «En curso» en `docs/plan/edt.md` | Estado «Hecho» y enlace al PR, en un commit `docs:` del mismo PR |
+| Solo Notion | Fila en «En curso» | Fila en «Hecho» con el enlace al PR |
+| Solo GitHub Projects | Issue en «En curso» y asignado | Lo cierra el PR con `Closes #n`; el Project lo pasa a Hecho solo |
+| Ambos | Issue en «En curso»; fila de Notion en «En curso» si es el primer issue del paquete | Lo cierra el PR; la fila de Notion pasa a «Hecho» cuando se cierra el issue padre del paquete |
+
+Con GitHub Projects, los hallazgos del revisor que no se resuelven en el paquete y los
+pendientes con el otro repo se registran como issues nuevos, no solo en el reporte. Si el
+paquete no tiene issue (se agregó después de la planeación), el arquitecto lo crea antes
+de empezar. Detalle de la estructura en `proyecto-inicio/references/gestion.md`.
 
 ## Git, commits y PR
 

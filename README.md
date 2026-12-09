@@ -17,7 +17,7 @@ flowchart LR
 
 | Skill | Cuándo se usa | Qué produce |
 |---|---|---|
-| [`proyecto-inicio`](skills/proyecto-inicio/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en Notion; un `CLAUDE.md` por repo |
+| [`proyecto-inicio`](skills/proyecto-inicio/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en el repo, Notion o GitHub Projects; un `CLAUDE.md` por repo |
 | [`proyecto-desarrollo`](skills/proyecto-desarrollo/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
 | [`proyecto-auditoria`](skills/proyecto-auditoria/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
 
@@ -29,7 +29,8 @@ La versión en inglés está en [`skills-en/`](skills-en) (`project-kickoff`,
 - **Stack decidido por la persona.** El agente analiza y sugiere; quien lleva el proyecto
   elige y queda en un ADR.
 - **Documentar para no improvisar, sin escribir de más.** Cada artefacto existe una sola
-  vez: los ADR en Markdown, la EDT y el cronograma en Notion, la API en OpenAPI generado
+  vez: los ADR en Markdown, la EDT y el cronograma en un solo lugar
+  (el repo, Notion o GitHub Projects, a elección), la API en OpenAPI generado
   desde el código y los diagramas como código (Mermaid o Archify). Está alineado con la
   Guía del PMBOK, 8.ª edición, y adaptado a proyectos pequeños
   ([mapeo](skills/proyecto-inicio/references/pmbok8.md)).
@@ -80,7 +81,8 @@ organización lo permite. También vienen adjuntos en cada
 | GitHub + GitHub Actions | PR, checks obligatorios, auto-merge | Sí |
 | SonarCloud | Quality gate | Recomendada |
 | Herramienta de mutación del stack | Stryker, PIT, mutmut, cargo-mutants, etc. | Recomendada |
-| Notion (conector MCP) | EDT y cronograma | Recomendada; se puede cambiar por otro tablero |
+| Notion (conector MCP) | EDT y cronograma | Opcional; se activa en la planeación |
+| GitHub Projects | Tareas trazadas hasta su PR | Opcional; se activa en la planeación |
 | Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |
 | Archify | Diagramas visuales | Opcional |
 | Figma (conector MCP) | Wireframes | Opcional |
@@ -102,7 +104,7 @@ indican qué completar.
 
 ```
 skills/
-├── proyecto-inicio/       SKILL.md + references/ (plantillas de docs, Notion, PMBOK 8)
+├── proyecto-inicio/       SKILL.md + references/ (plantillas de docs, gestión, Notion, PMBOK 8)
 ├── proyecto-desarrollo/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
 │                          configuración) + assets/ (agentes, hook, settings.json, ci.yml)
 └── proyecto-auditoria/    SKILL.md + references/ (herramientas, seguridad, pruebas, informe)

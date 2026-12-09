@@ -48,7 +48,7 @@ Reglas:
 
 ## Pull request
 - Título con el formato de Conventional Commits; descripción con el paquete de la EDT, los
-  RF y criterios cubiertos, los resultados (pruebas, mutación) y las decisiones D1..Dn si
+  RF y criterios cubiertos, `Closes #<issue>` si GitHub Projects está activo, los resultados (pruebas, mutación) y las decisiones D1..Dn si
   las hubo. Sin firma de Claude.
 - Al abrirlo, si trabajas en Claude Code desktop: vincúlalo a la sesión (`get_status` y, si no aparece, `bind_pr`), activa
   Auto-fix (`set_monitor`) para que te avise de fallos de CI, conflictos y comentarios, y

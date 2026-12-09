@@ -23,8 +23,8 @@ si el proyecto se va a evaluar académicamente.
 | Dominio | Artefacto |
 |---|---|
 | Gobernanza | ADR, control de cambios, compuertas por fase, `05-plan.md` §6 |
-| Alcance | `01-acta.md` (alcance, exclusiones), `02-requisitos.md`, EDT en Notion |
-| Cronograma | Línea de tiempo de Notion |
+| Alcance | `01-acta.md` (alcance, exclusiones), `02-requisitos.md`, EDT (repo, Notion o GitHub Projects) |
+| Cronograma | `docs/plan/edt.md`, línea de tiempo de Notion o Roadmap de GitHub Projects |
 | Finanzas | Viabilidad económica del acta (costos de servicios) |
 | Interesados | `05-plan.md` §2 |
 | Recursos | Stack, servicios, agentes y herramientas (arquitectura + CLAUDE.md) |
@@ -36,11 +36,11 @@ si el proyecto se va a evaluar académicamente.
 | Inicio | 0 Levantamiento, 1 Acta |
 | Planificación | 2–7 de `proyecto-inicio` |
 | Ejecución | `proyecto-desarrollo` |
-| Monitoreo y control | CI, reportes del arquitecto, tablero de Notion, `ESTADO-*.md` |
+| Monitoreo y control | CI, reportes del arquitecto, tablero de la EDT (Notion o GitHub Projects), `ESTADO-*.md` |
 | Cierre | `proyecto-auditoria` (informe, lecciones aprendidas, acta de cierre) |
 
 ## Qué se dejó fuera a propósito (adaptación)
-- Diccionario de la EDT y cronograma como documentos aparte: viven en Notion.
+- Diccionario de la EDT y cronograma como documentos aparte: viven junto a la EDT.
 - Análisis de viabilidad como documento aparte: va dentro del acta.
 - Plan de calidad y de comunicaciones como documento aparte: van en `05-plan.md`.
 - Especificación estática de la API: la genera el código (OpenAPI).

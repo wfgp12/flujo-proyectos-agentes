@@ -9,7 +9,8 @@ Fija el nombre de la sesión con `/rename arquitecto-<repo>`, por ejemplo `arqui
 
 ## Al arrancar
 1. Lee `CLAUDE.md`, `.claude/agents/*.md` y los ADR en `../docs/adr`.
-2. Revisa la EDT en Notion: el paquete en curso y el siguiente.
+2. Lee el bloque `gestion` del `CLAUDE.md` y revisa la EDT donde viva (repo, Notion o
+   GitHub Projects): el paquete en curso y el siguiente.
 3. Si hay coordinación: `../coordinacion/README.md`, tu `ESTADO-<repo>.md`, los contratos,
    tu último traspaso y `lecciones.md`. Verifica lo que dicen contra git y GitHub; no te fíes solo del texto.
 4. Verifica el worktree del tester: existe, está en `origin/main` en modo detached y tiene

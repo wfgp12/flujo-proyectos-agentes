@@ -1,6 +1,6 @@
 ---
 name: proyecto-inicio
-description: Planea un proyecto de software desde cero antes de escribir código. Cubre levantamiento de requisitos, acta, modelado del dominio, arquitectura C4, ADR, plan y EDT en Notion, y genera los CLAUDE.md de cada repo. Usar al arrancar un proyecto nuevo o al rehacer su documentación base.
+description: Planea un proyecto de software desde cero antes de escribir código. Cubre levantamiento de requisitos, acta, modelado del dominio, arquitectura C4, ADR, plan y EDT (en el repo, Notion o GitHub Projects, a elección), y genera los CLAUDE.md de cada repo. Usar al arrancar un proyecto nuevo o al rehacer su documentación base.
 ---
 
 # Inicio de un proyecto de software
@@ -18,7 +18,9 @@ cierre con `proyecto-auditoria`.
    documento sobra.
 2. **Una sola fuente de verdad por artefacto.** No dupliques nada:
    - Los ADR viven solo como `.md` en `docs/adr/`. No hay un `.docx` de ADR.
-   - La EDT, el cronograma y su avance viven solo en Notion.
+   - La EDT, el cronograma y el avance viven en un solo lugar, según la configuración de
+     gestión que elija el desarrollador: el repo, Notion, GitHub Projects o ambos
+     (`references/gestion.md`). Ningún dato se lleva en dos sitios.
    - La API viva se documenta desde el código (Swagger/OpenAPI), no en un documento.
    - Los diagramas viven como código, en Mermaid o Archify, dentro del repo.
 3. **Documentación como código.** Todo va en Markdown dentro de `docs/` del proyecto,
@@ -50,7 +52,8 @@ justificación metodológica.
 │   ├── 02-requisitos.md        RF, RNF, trazabilidad, control de cambios
 │   ├── 03-dominio.md           glosario, entidades, invariantes, reglas con ejemplos
 │   ├── 04-arquitectura.md      C4 (contexto, contenedores), datos, secuencias, despliegue
-│   ├── 05-plan.md              interesados, riesgos, calidad, comunicaciones, enlace a Notion
+│   ├── 05-plan.md              interesados, riesgos, calidad, comunicaciones, enlace a la EDT
+│   ├── plan/edt.md             EDT y cronograma, solo si no se activa Notion ni GitHub Projects
 │   ├── adr/                    0001-....md, README.md con la tabla
 │   └── diagramas/              fuentes de Archify (.json) y sus exportaciones
 ├── coordinacion/               solo si hay más de un repo (ver proyecto-desarrollo)
@@ -71,7 +74,7 @@ la fase que las usa, no todas al principio.
 | 3. Dominio | Planificación | `03-dominio.md` | Glosario e invariantes aprobados |
 | 4. Arquitectura, stack y ADR | Planificación | `04-arquitectura.md`, `adr/` | El desarrollador elige el stack entre las opciones propuestas; ADR aceptados |
 | 5. Diseño de interfaz | Planificación | Flujos y wireframes en Figma | Pantallas clave aprobadas |
-| 6. Plan y EDT | Planificación | `05-plan.md`, base de EDT en Notion | EDT y umbrales de calidad aprobados |
+| 6. Plan y EDT | Planificación | `05-plan.md`, EDT según la configuración de gestión | EDT y umbrales de calidad aprobados |
 | 7. Arranque | Planificación → Ejecución | CLAUDE.md por repo, repos y CI listos | Listo para `proyecto-desarrollo` |
 
 ### Fase 0: levantamiento de requisitos
@@ -90,6 +93,10 @@ cuatro preguntas por vez. Usa AskUserQuestion cuando las respuestas se puedan li
 - ¿Qué lenguajes, frameworks y servicios conoce o prefiere el equipo? ¿Hay alguno
   obligatorio (por el cliente, la empresa, la universidad) o alguno descartado?
 - ¿Qué queda explícitamente fuera?
+- Gestión del plan y las tareas: ¿quiere usar Notion para la EDT y el cronograma? ¿Quiere
+  usar GitHub Projects para llevar las tareas hasta su PR? Son opcionales e independientes;
+  sin ninguno, todo vive en el repo. Sugiere según `references/gestion.md` y deja que
+  decida.
 
 Resume lo entendido en un párrafo y pide confirmación antes de la fase 1.
 
@@ -163,12 +170,15 @@ en `03-dominio.md` o en el criterio correspondiente, no solo en Figma.
 
 ### Fase 6: plan y EDT
 
-Usa `references/plantillas/05-plan.md` y `references/notion-edt.md`.
+Usa `references/plantillas/05-plan.md` y `references/gestion.md`.
 
-- EDT en Notion con el esquema de `notion-edt.md`. El paquete de trabajo es la unidad
-  atómica que toma un agente, así que debe poder cerrarse en una o dos sesiones.
-- El diccionario de la EDT son las propiedades y el cuerpo de cada fila de Notion. No hay
-  un `.docx` aparte.
+- La EDT se crea donde indique la configuración de gestión elegida en la fase 0: en
+  `docs/plan/edt.md`, en Notion (`references/notion-edt.md`), como issues en GitHub
+  Projects o repartida entre Notion y GitHub. Registra la elección en un ADR corto.
+- El paquete de trabajo es la unidad atómica que toma un agente, así que debe poder
+  cerrarse en una o dos sesiones.
+- El diccionario de la EDT va en el mismo lugar que la EDT (cuerpo de la fila de Notion,
+  cuerpo del issue o debajo de la tabla del repo). No hay un `.docx` aparte.
 - `05-plan.md` lleva interesados, riesgos, umbrales de calidad y reglas de comunicación.
   Los umbrales de calidad pasan tal cual al CI.
 
@@ -176,10 +186,13 @@ Usa `references/plantillas/05-plan.md` y `references/notion-edt.md`.
 
 1. Crea los repos con `main` como única rama permanente. Cuántos repos (uno, back y front,
    o más) también se decide con el desarrollador según la arquitectura elegida.
-2. Genera el `CLAUDE.md` de cada repo con `references/plantillas/claude-md.md`. Debe
-   resumir lo que el agente necesita y enlazar a `../docs` para el detalle. No copies los
-   documentos enteros.
-3. Pasa a la skill `proyecto-desarrollo` para configurar agentes, hook, CI y Graphify.
+2. Si GitHub Projects está activo, crea el Project, sus campos y vistas, y carga los
+   issues de la EDT (`references/gestion.md`). Hazlo después de crear los repos, porque
+   los issues viven en ellos.
+3. Genera el `CLAUDE.md` de cada repo con `references/plantillas/claude-md.md`. Debe
+   resumir lo que el agente necesita, incluir el bloque `gestion` y enlazar a `../docs`
+   para el detalle. No copies los documentos enteros.
+4. Pasa a la skill `proyecto-desarrollo` para configurar agentes, hook, CI y Graphify.
 
 ## Diagramas
 
