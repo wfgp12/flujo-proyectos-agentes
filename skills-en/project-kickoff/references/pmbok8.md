@@ -23,8 +23,8 @@ will be assessed academically.
 | Domain | Artifact |
 |---|---|
 | Governance | ADRs, change log, phase gates, `05-plan.md` §6 |
-| Scope | `01-charter.md` (scope, exclusions), `02-requirements.md`, WBS in Notion |
-| Schedule | Notion timeline |
+| Scope | `01-charter.md` (scope, exclusions), `02-requirements.md`, WBS (repo, Notion or GitHub Projects) |
+| Schedule | `docs/plan/wbs.md`, Notion timeline or GitHub Projects Roadmap |
 | Finance | Economic feasibility in the charter (service costs) |
 | Stakeholders | `05-plan.md` §2 |
 | Resources | Stack, services, agents and tools (architecture + CLAUDE.md) |
@@ -36,11 +36,11 @@ will be assessed academically.
 | Initiating | 0 Discovery, 1 Charter |
 | Planning | 2–7 of `project-kickoff` |
 | Executing | `project-development` |
-| Monitoring and controlling | CI, architect reports, Notion board, `STATUS-*.md` |
+| Monitoring and controlling | CI, architect reports, WBS board (Notion or GitHub Projects), `STATUS-*.md` |
 | Closing | `project-audit` (report, lessons learned, closure document) |
 
 ## What was left out on purpose (tailoring)
-- WBS dictionary and schedule as separate documents: they live in Notion.
+- WBS dictionary and schedule as separate documents: they live with the WBS.
 - Feasibility analysis as a separate document: it goes inside the charter.
 - Quality and communication plans as separate documents: they go in `05-plan.md`.
 - Static API specification: the code generates it (OpenAPI).

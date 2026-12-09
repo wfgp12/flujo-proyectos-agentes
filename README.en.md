@@ -17,7 +17,7 @@ flowchart LR
 
 | Skill | When to use it | What it produces |
 |---|---|---|
-| [`project-kickoff`](skills-en/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in Notion; a `CLAUDE.md` per repo |
+| [`project-kickoff`](skills-en/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in the repo, Notion or GitHub Projects; a `CLAUDE.md` per repo |
 | [`project-development`](skills-en/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
 | [`project-audit`](skills-en/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
 
@@ -30,7 +30,8 @@ one in your language. They have different names, so they can also coexist.
 - **You choose the stack.** The agent analyzes and suggests options with trade-offs; the
   person running the project decides, and it is recorded in an ADR.
 - **Document so you don't improvise, without writing more than needed.** Each artifact
-  exists once: ADRs in Markdown, the WBS and schedule in Notion, the API in OpenAPI
+  exists once: ADRs in Markdown, the WBS and schedule in one place
+  (the repo, Notion or GitHub Projects, by choice), the API in OpenAPI
   generated from the code and diagrams as code (Mermaid or Archify). Aligned with the PMBOK
   Guide, 8th edition, tailored to small projects
   ([mapping](skills-en/project-kickoff/references/pmbok8.md)).
@@ -80,7 +81,8 @@ organization allows it. They are also attached to each
 | GitHub + GitHub Actions | PRs, required checks, auto-merge | Yes |
 | SonarCloud | Quality gate | Recommended |
 | Your stack's mutation tool | Stryker, PIT, mutmut, cargo-mutants, etc. | Recommended |
-| Notion (MCP connector) | WBS and schedule | Recommended; can be replaced by another board |
+| Notion (MCP connector) | WBS and schedule | Optional; turned on during planning |
+| GitHub Projects | Tasks traced to their PRs | Optional; turned on during planning |
 | Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
 | Archify | Visual diagrams | Optional |
 | Figma (MCP connector) | Wireframes | Optional |

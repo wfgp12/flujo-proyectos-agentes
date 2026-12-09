@@ -62,7 +62,8 @@ The closing in phase 9 starts from that file, not from memory.
 ## Output
 - `docs/audit/<date>/report.md` with the template in `references/report.md`.
 - The tool outputs in the same folder, without secrets: redact them.
-- One Notion row for each critical or high finding, as a `fix/` package in the closing
-  module.
+- One `fix/` package for each critical or high finding, in the WBS closing module, wherever
+  the `management` block in `CLAUDE.md` says (repo, Notion or an issue in GitHub
+  Projects).
 - When the project ends: `docs/06-closure.md` with the closure document and the lessons
   learned.
