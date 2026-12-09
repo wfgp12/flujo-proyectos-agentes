@@ -48,7 +48,7 @@ Rules:
 
 ## Pull request
 - Title in Conventional Commits format; description with the WBS package, the FRs and
-  criteria covered, the results (tests, mutation) and decisions D1..Dn if any. No Claude
+  criteria covered, `Closes #<issue>` if GitHub Projects is on, the results (tests, mutation) and decisions D1..Dn if any. No Claude
   signature.
 - When opening it, if you work in Claude Code desktop: bind it to the session
   (`get_status` and, if it doesn't show up, `bind_pr`), turn on Auto-fix (`set_monitor`)

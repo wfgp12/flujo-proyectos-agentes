@@ -1,6 +1,6 @@
 ---
 name: project-kickoff
-description: Plans a software project from scratch before any code is written. Covers requirements gathering, project charter, domain modeling, C4 architecture, ADRs, plan and WBS in Notion, and generates each repo's CLAUDE.md. Use when starting a new project or rebuilding its base documentation.
+description: Plans a software project from scratch before any code is written. Covers requirements gathering, project charter, domain modeling, C4 architecture, ADRs, plan and WBS (in the repo, Notion or GitHub Projects, by choice), and generates each repo's CLAUDE.md. Use when starting a new project or rebuilding its base documentation.
 ---
 
 # Kicking off a software project
@@ -18,7 +18,9 @@ closing with `project-audit`.
    document is not needed.
 2. **One source of truth per artifact.** Don't duplicate anything:
    - ADRs live only as `.md` files in `docs/adr/`. There is no `.docx` copy.
-   - The WBS, the schedule and progress live only in Notion.
+   - The WBS, the schedule and progress live in one place, based on the management setup
+     the developer chooses: the repo, Notion, GitHub Projects or both
+     (`references/management.md`). No piece of data is kept in two places.
    - The live API is documented from the code (Swagger/OpenAPI), not in a document.
    - Diagrams live as code, in Mermaid or Archify, inside the repo.
 3. **Documentation as code.** Everything goes in Markdown under the project's `docs/`,
@@ -49,7 +51,8 @@ justification.
 │   ├── 02-requirements.md      FR, NFR, traceability, change log
 │   ├── 03-domain.md            glossary, entities, invariants, rules with examples
 │   ├── 04-architecture.md      C4 (context, containers), data, sequences, deployment
-│   ├── 05-plan.md              stakeholders, risks, quality, communication, Notion link
+│   ├── 05-plan.md              stakeholders, risks, quality, communication, WBS link
+│   ├── plan/wbs.md             WBS and schedule, only if neither Notion nor GitHub Projects is on
 │   ├── adr/                    0001-....md, README.md with the index table
 │   └── diagrams/               Archify sources (.json) and their exports
 ├── coordination/               only when there is more than one repo (see project-development)
@@ -70,7 +73,7 @@ phase that uses it, not all of them up front.
 | 3. Domain | Planning | `03-domain.md` | Glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
 | 5. Interface design | Planning | Flows and wireframes in Figma | Key screens approved |
-| 6. Plan and WBS | Planning | `05-plan.md`, WBS database in Notion | WBS and quality thresholds approved |
+| 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS and quality thresholds approved |
 | 7. Setup | Planning → Executing | CLAUDE.md per repo, repos and CI ready | Ready for `project-development` |
 
 ### Phase 0: discovery
@@ -89,6 +92,10 @@ questions at a time. Use AskUserQuestion when the answers can be listed.
 - Which languages, frameworks and services does the team know or prefer? Is any of them
   mandatory (because of a client, the company, a university) or ruled out?
 - What is explicitly out of scope?
+- Managing the plan and tasks: do they want Notion for the WBS and schedule? Do they want
+  GitHub Projects to trace tasks to their PRs? Both are optional and independent; with
+  neither, everything lives in the repo. Suggest based on `references/management.md` and
+  let them decide.
 
 Summarize what you understood in one paragraph and ask for confirmation before phase 1.
 
@@ -163,12 +170,15 @@ change rules, such as the order of steps or what gets confirmed, are written dow
 
 ### Phase 6: plan and WBS
 
-Use `references/templates/05-plan.md` and `references/notion-wbs.md`.
+Use `references/templates/05-plan.md` and `references/management.md`.
 
-- WBS in Notion with the schema in `notion-wbs.md`. The work package is the atomic unit an
-  agent takes, so it must be closable in one or two sessions.
-- The WBS dictionary is the properties and body of each Notion row. There is no separate
-  `.docx`.
+- The WBS is created where the management setup chosen in phase 0 says: in
+  `docs/plan/wbs.md`, in Notion (`references/notion-wbs.md`), as issues in GitHub Projects,
+  or split between Notion and GitHub. Record the choice in a short ADR.
+- The work package is the atomic unit an agent takes, so it must be closable in one or two
+  sessions.
+- The WBS dictionary lives with the WBS (Notion row body, issue body, or under the table in
+  the repo). There is no separate `.docx`.
 - `05-plan.md` holds stakeholders, risks, quality thresholds and communication rules. The
   quality thresholds go into the CI as they are.
 
@@ -176,10 +186,13 @@ Use `references/templates/05-plan.md` and `references/notion-wbs.md`.
 
 1. Create the repos with `main` as the only permanent branch. How many repos (one, back and
    front, or more) is also decided with the developer, based on the chosen architecture.
-2. Generate each repo's `CLAUDE.md` with `references/templates/claude-md.md`. It must
-   summarize what the agent needs and link to `../docs` for detail. Don't copy whole
-   documents.
-3. Move on to the `project-development` skill to set up agents, hook, CI and Graphify.
+2. If GitHub Projects is on, create the Project, its fields and views, and load the WBS
+   issues (`references/management.md`). Do it after creating the repos, because the issues
+   live in them.
+3. Generate each repo's `CLAUDE.md` with `references/templates/claude-md.md`. It must
+   summarize what the agent needs, include the `management` block and link to `../docs`
+   for detail. Don't copy whole documents.
+4. Move on to the `project-development` skill to set up agents, hook, CI and Graphify.
 
 ## Diagrams
 

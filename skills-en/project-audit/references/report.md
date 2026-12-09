@@ -46,8 +46,9 @@ Verdict: **Ready / Ready with conditions / Not ready**. <One or two sentences.>
 ```
 
 ## 2. Follow-up
-- Each critical or high finding is recorded as a `fix/` package in Notion, in the closing
-  module, with its ID F-nn.
+- Each critical or high finding is recorded as a `fix/` package in the WBS (wherever the
+  `management` block says), in the closing module, with its ID F-nn. With GitHub Projects it is an
+  issue with the `audit` label, and the PR that fixes it closes it.
 - When the fix is merged, only that point is re-audited and marked resolved in the report
   with the PR link.
 - Delivery proceeds when no critical or high finding is left open.
@@ -69,7 +70,8 @@ Verdict: **Ready / Ready with conditions / Not ready**. <One or two sentences.>
 <Metrics table from the last audit report.>
 
 ## Schedule and effort
-Estimated versus actual, per module, with data from Notion.
+Estimated versus actual, per module, with WBS data (planned dates versus package or PR
+close dates).
 
 ## Lessons learned
 | What happened | Why | What to do differently next time |

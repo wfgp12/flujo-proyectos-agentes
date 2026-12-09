@@ -9,7 +9,8 @@ Set the session name with `/rename architect-<repo>`, for example `architect-bac
 
 ## At start
 1. Read `CLAUDE.md`, `.claude/agents/*.md` and the ADRs in `../docs/adr`.
-2. Check the WBS in Notion: the package in progress and the next one.
+2. Read the `management` block in `CLAUDE.md` and check the WBS wherever it lives (repo,
+   Notion or GitHub Projects): the package in progress and the next one.
 3. With coordination: `../coordination/README.md`, your `STATUS-<repo>.md`, the contracts,
    your last handoff and `lessons.md`. Verify what they say against git and GitHub; don't
    trust the text alone.

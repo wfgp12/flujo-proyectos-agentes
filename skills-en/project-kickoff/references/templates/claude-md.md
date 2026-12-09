@@ -12,7 +12,16 @@ definitions and in the `project-development` skill.
 **This repository:** `<repo>`: <what it is in one line>.
 **Sibling repository:** `<other repo>` (<what it is>). They share only the API contract.
 **Full documentation:** `../docs` (charter, requirements, domain, architecture, plan, `adr/`).
-WBS and progress in Notion: <link>.
+WBS and progress: see the `management` block.
+
+```yaml
+management:
+  notion: <true|false>
+  notion_url: <link or empty>
+  github_projects: <true|false>
+  github_project_url: <link or empty>
+```
+If both are `false`, the WBS lives in `../docs/plan/wbs.md`.
 
 ## 1. What <Project> is
 <Three or four lines: problem, actors, general objective, main constraint.>
@@ -55,5 +64,5 @@ The hook `.claude/hooks/test-guard.mjs` and the CI job `protected-tests` enforce
 - A PR merges only when the required checks pass.
 
 ## 10. Roadmap
-<Order of the WBS modules. Status lives in Notion, not here.>
+<Order of the WBS modules. Status lives where the `management` block says, not here.>
 ```

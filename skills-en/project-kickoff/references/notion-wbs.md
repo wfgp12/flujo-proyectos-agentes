@@ -1,5 +1,9 @@
 # WBS and schedule in Notion
 
+Applies when `management.notion` is on (see `management.md`). If GitHub Projects is also
+on, this database keeps only the packages and their dates: status changes when each
+package opens and closes, and the PR column is replaced by the link to the parent issue.
+
 The WBS, its dictionary and the schedule live in a single Notion database, "<Project>: WBS
 tracking". No dictionary `.docx` or schedule `.xlsx` is kept. If they have to be
 delivered, they are exported from Notion.
@@ -35,6 +39,7 @@ The body of each package page is its dictionary entry: description, assumptions 
   screen, one rule. It must close in one or two cycles of criteria, tests and
   implementation.
 - Split back and front into separate packages when the API contract separates them.
+- These rules apply the same if the WBS lives in the repo or in GitHub Projects.
 - The last module is "Deployment and closing". It includes the audit (`project-audit`) and
   the NFR verification.
 

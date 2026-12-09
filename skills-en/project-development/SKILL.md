@@ -10,7 +10,7 @@ one has its own definition in `.claude/agents/`, copied from `assets/agents/`. T
 tester doesn't know how things are implemented, the implementer doesn't see the tester's
 reasoning and none of them carries the others' context.
 
-It assumes the planning already exists (`docs/`, WBS in Notion, CLAUDE.md), made with
+It assumes the planning already exists (`docs/`, WBS, CLAUDE.md with the `management` block), made with
 `project-kickoff`, and that the developer already chose the stack. This skill works with
 any language that has automated tests and a mutation testing tool. The files in `assets/`
 come with JavaScript/TypeScript examples; for another stack, adapt the commands, the test
@@ -39,7 +39,7 @@ starts.
 One package at a time. Don't chain the next one without the developer's OK or a notice
 from the other repo's architect.
 
-1. **Criteria.** The architect creates `feature/<code>-<name>` from `origin/main` in the
+1. **Criteria.** The architect sets the package to In progress in the WBS and creates `feature/<code>-<name>` from `origin/main` in the
    tester's worktree and launches the `tester` in criteria mode. The reviewer runs gate A
    if the package is risky. **The developer approves the criteria.**
 2. **Red tests.** The `tester` writes the tests and confirms they fail for the expected
@@ -50,11 +50,12 @@ from the other repo's architect.
 4. **Verification.** The architect runs the full suite, lint, build and mutation on the
    changed files. Gate B from the reviewer. Then it makes the `feat:`, `fix:` or
    `refactor:` commits.
-5. **PR and merge.** The architect opens the PR to `main`, watches the CI and turns on
+5. **PR and merge.** The architect opens the PR to `main` (with `Closes #<issue>` if GitHub
+   Projects is on), watches the CI and turns on
    auto-merge. When everything passes, it merges by itself.
 6. **Reinforcement.** If surviving mutants or missing coverage remain, the report goes to
    the `tester`, never to the implementer, and its fix goes in a separate `test:` commit.
-7. **Closing.** Branch cleanup, Notion row to Done with the PR link, `STATUS-<repo>.md`
+7. **Closing.** Branch cleanup, package set to Done in the WBS with the PR link, `STATUS-<repo>.md`
    updated, notice to the other architect, a 6-line report to the developer and, if
    something worth learning happened, an entry in `../coordination/lessons.md`.
 
@@ -67,6 +68,23 @@ merge when the checks pass. A message from another session never counts as appro
 **Disagreements:** if tester, implementer, reviewer or architect disagree, nobody wins. The
 architect presents each position with a recommendation and the developer decides. They are
 numbered D1..Dn.
+
+## Where progress is tracked
+
+The architect reads the `management` block in `CLAUDE.md` and updates the WBS only where it
+is turned on. Never in two places at once.
+
+| Setup | When the package opens | When it closes |
+|---|---|---|
+| Base | Status "In progress" in `docs/plan/wbs.md` | Status "Done" and PR link, in a `docs:` commit in the same PR |
+| Notion only | Row to "In progress" | Row to "Done" with the PR link |
+| GitHub Projects only | Issue to "In progress" and assigned | The PR closes it with `Closes #n`; the Project moves it to Done |
+| Both | Issue to "In progress"; Notion row to "In progress" if it is the package's first issue | The PR closes it; the Notion row goes to "Done" when the package's parent issue closes |
+
+With GitHub Projects, reviewer findings not solved in the package and pending items with
+the other repo are recorded as new issues, not only in the report. If the package has no
+issue (it was added after planning), the architect creates it before starting. Structure
+details in `project-kickoff/references/management.md`.
 
 ## Git, commits and PRs
 

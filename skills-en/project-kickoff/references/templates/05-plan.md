@@ -2,8 +2,9 @@
 
 Version: 1.0 · Status: Draft
 
-The WBS, its dictionary, the schedule and progress live in Notion:
-**<link to the "<Project>: WBS tracking" database>**. This document doesn't repeat them.
+The WBS, its dictionary, the schedule and progress live in
+**<`docs/plan/wbs.md` | link to the Notion database | link to the GitHub Project>**, per the
+management setup (ADR-<nnnn>). This document doesn't repeat them.
 
 ## 1. Approach and life cycle
 <Incremental by modules; each module closes with its tests before the next one. Order of
@@ -38,7 +39,7 @@ there.
 | High or critical vulnerabilities in dependencies | 0 | <stack's dependency auditor> / Dependabot | CI and final audit |
 
 Definition of done for a package: criteria approved, tests green, thresholds met, API
-documentation complete, PR merged into `main` and the Notion row set to Done.
+documentation complete, PR merged into `main` and the package set to Done in the WBS.
 
 ## 5. Communication
 | What | Who → who | Channel | When |
@@ -50,7 +51,7 @@ documentation complete, PR merged into `main` and the Notion row set to Done.
 a recommendation and the developer decides.
 
 ## 6. Change management
-A scope change is recorded in `02-requirements.md` (change log), in the Notion WBS and, if
+A scope change is recorded in `02-requirements.md` (change log), in the WBS and, if
 it affects the architecture or a core rule, with an ADR.
 
 ## Change log
