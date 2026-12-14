@@ -23,6 +23,15 @@ management:
 ```
 If both are `false`, the WBS lives in `../docs/plan/wbs.md`.
 
+<Only in repos with a user interface:>
+```yaml
+ui:
+  figma: <true|false>
+  figma_url: <link or empty>
+```
+Direction, screens, tokens and mockups: `../docs/ui/`. The repo is the source of truth;
+Figma, if on, is only for reading existing designs and showing approved mockups.
+
 ## 1. What <Project> is
 <Three or four lines: problem, actors, general objective, main constraint.>
 
@@ -44,6 +53,15 @@ their ID (INV-xx, R-xx, ADR-xxxx). Include the numeric reference examples.>
 ## 6. Code conventions
 <Folder structure, patterns to follow with an example file, error handling, validation at
 the boundary, language for comments, API documentation.>
+
+## 6b. Interface (only in repos with a user interface)
+- Follow `../docs/ui/direction.md`. Its five lines, summarized here: <product, character,
+  world, moments, signature>.
+- Components use only the tokens in `<tokens path>`. No one-off colors, spacing or radii.
+- Every view implements all its states from `../docs/ui/screens.md`: loading, empty, error,
+  partial, success, disabled and no permission.
+- No emoji as icons, no hue gradients, glows or gradient text, no looping motion; one icon
+  set: <set>. The full checklist is in the `ui-no-slop` skill.
 
 ## 7. Tests and quality
 <Framework, commands (test, coverage, mutation of one file, lint, build), thresholds from

@@ -9,7 +9,7 @@ This skill takes a project from the idea to the point where development agents c
 writing code without improvising.
 
 When planning is done, development continues with the `project-development` skill and the
-closing with `project-audit`.
+closing with `project-audit`. The interface phase uses the `ui-no-slop` skill.
 
 ## Principles
 
@@ -54,7 +54,8 @@ justification.
 │   ├── 05-plan.md              stakeholders, risks, quality, communication, WBS link
 │   ├── plan/wbs.md             WBS and schedule, only if neither Notion nor GitHub Projects is on
 │   ├── adr/                    0001-....md, README.md with the index table
-│   └── diagrams/               Archify sources (.json) and their exports
+│   ├── diagrams/               Archify sources (.json) and their exports
+│   └── ui/                     direction, screens and states, tokens, HTML mockups (ui-no-slop)
 ├── coordination/               only when there is more than one repo (see project-development)
 ├── <backend-repo>/CLAUDE.md
 └── <frontend-repo>/CLAUDE.md
@@ -72,7 +73,7 @@ phase that uses it, not all of them up front.
 | 2. Requirements | Planning | `02-requirements.md` | FR and NFR approved, with explicit exclusions |
 | 3. Domain | Planning | `03-domain.md` | Glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
-| 5. Interface design | Planning | Flows and wireframes in Figma | Key screens approved |
+| 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | Direction and key screens approved |
 | 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS and quality thresholds approved |
 | 7. Setup | Planning → Executing | CLAUDE.md per repo, repos and CI ready | Ready for `project-development` |
 
@@ -96,6 +97,10 @@ questions at a time. Use AskUserQuestion when the answers can be listed.
   GitHub Projects to trace tasks to their PRs? Both are optional and independent; with
   neither, everything lives in the repo. Suggest based on `references/management.md` and
   let them decide.
+- If the project has a user interface: is there an existing design system or designs in
+  Figma? Do they want Figma on for the interface phase? It is optional and off by default;
+  without it, mockups and tokens live in `docs/ui/`. Its MCP server has quotas that depend
+  on the plan and seat, so mention that before they decide.
 
 Summarize what you understood in one paragraph and ask for confirmation before phase 1.
 
@@ -164,9 +169,24 @@ With the stack decided:
 
 ### Phase 5: interface design
 
-User flows and wireframes in Figma, with the Figma MCP if available. UX decisions that
-change rules, such as the order of steps or what gets confirmed, are written down in
-`03-domain.md` or in the matching acceptance criterion, not only in Figma.
+Skip this phase if the project has no user interface. Otherwise, use the `ui-no-slop`
+skill in CREATE mode up to its step 4C:
+
+1. **Direction**: the five lines (product, character, world, moments, signature) in
+   `docs/ui/direction.md`, drawn from the charter, requirements and domain, not from
+   trends.
+2. **Screens and states**: each screen with its main task, primary action and every state
+   (loading, empty, error, partial, success, disabled, no permission) in
+   `docs/ui/screens.md`. Every FR with a UI is covered by at least one screen.
+3. **Mockups**: static HTML in `docs/ui/mockups/` for the key screens, approved by the
+   developer.
+4. **Tokens**: in `docs/ui/tokens/`, in the format of the chosen stack.
+
+Figma is optional. If it was turned on in phase 0, it is used to read existing designs and
+to show the approved mockups, never as the place to iterate; the repo remains the source
+of truth. UX decisions that change rules, such as the order of steps or what gets
+confirmed, are written down in `03-domain.md` or in the matching acceptance criterion, not
+only in the mockups.
 
 ### Phase 6: plan and WBS
 
@@ -177,6 +197,8 @@ Use `references/templates/05-plan.md` and `references/management.md`.
   or split between Notion and GitHub. Record the choice in a short ADR.
 - The work package is the atomic unit an agent takes, so it must be closable in one or two
   sessions.
+- Frontend packages list the screens from `docs/ui/screens.md` they implement. They depend
+  on the approved mockups and tokens from phase 5.
 - The WBS dictionary lives with the WBS (Notion row body, issue body, or under the table in
   the repo). There is no separate `.docx`.
 - `05-plan.md` holds stakeholders, risks, quality thresholds and communication rules. The
@@ -191,7 +213,8 @@ Use `references/templates/05-plan.md` and `references/management.md`.
    live in them.
 3. Generate each repo's `CLAUDE.md` with `references/templates/claude-md.md`. It must
    summarize what the agent needs, include the `management` block and link to `../docs`
-   for detail. Don't copy whole documents.
+   for detail. Don't copy whole documents. A repo with a user interface also gets the `ui`
+   block and the UI rules section.
 4. Move on to the `project-development` skill to set up agents, hook, CI and Graphify.
 
 ## Diagrams
