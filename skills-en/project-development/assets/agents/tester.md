@@ -42,7 +42,9 @@ tests independent from the implementation.
    behavior, in Given / When / Then, with ID `AC-FRxx-nn`.
 3. Always include the edges: zero, limits, end of month and time zone, a user trying to
    touch someone else's data (404, not 403), invalid data (400), duplicates (409) and double
-   submission when it applies.
+   submission when it applies. For a screen, include every state listed for it in
+   `../docs/ui/screens.md`: loading, empty, error, partial, success, disabled and no
+   permission.
 4. For calculations use concrete, verifiable values, starting with the reference examples
    in `03-domain.md`.
 5. Anything not defined in the FRs, the domain or the ADRs is marked `> Pending
