@@ -2,15 +2,18 @@
 
 [Español](README.md) · **English**
 
-Three Claude skills that take a software project from idea to delivery: planning with just
-enough documentation, development with isolated agents and tests first, and a final
-security and quality audit.
+Four Claude skills that take a software project from idea to delivery: planning with just
+enough documentation, interface design that doesn't look AI-generated, development with
+isolated agents and tests first, and a final security and quality audit.
 
 ```mermaid
 flowchart LR
     A[project-kickoff<br/>requirements, domain,<br/>architecture, plan] --> B[project-development<br/>architect + tester,<br/>implementer, reviewer]
     B --> C[project-audit<br/>security, tests,<br/>NFRs, closure]
     C -- findings as fix/ packages --> B
+    U[ui-no-slop<br/>direction, states,<br/>mockups, UI audit] -.-> A
+    U -.-> B
+    U -.-> C
 ```
 
 ## The skills
@@ -20,6 +23,10 @@ flowchart LR
 | [`project-kickoff`](skills-en/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in the repo, Notion or GitHub Projects; a `CLAUDE.md` per repo |
 | [`project-development`](skills-en/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
 | [`project-audit`](skills-en/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
+| [`ui-no-slop`](skills-en/ui-no-slop/SKILL.md) | In kickoff phase 5, in every UI PR (reviewer gate B) and in the audit; also on its own | `docs/ui/` with direction, screens and states, tokens and HTML mockups; UI audits with a checklist and the template test |
+
+`ui-no-slop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir
+Sokolovsky, CC BY 4.0. For now it is available in English only.
 
 The Spanish originals are in [`skills/`](skills) (`proyecto-inicio`,
 `proyecto-desarrollo`, `proyecto-auditoria`). Both sets have the same content; install the
@@ -85,7 +92,7 @@ organization allows it. They are also attached to each
 | GitHub Projects | Tasks traced to their PRs | Optional; turned on during planning |
 | Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
 | Archify | Visual diagrams | Optional |
-| Figma (MCP connector) | Wireframes | Optional |
+| Figma (MCP connector) | Reading existing designs, syncing tokens, showing approved mockups (`ui-no-slop`) | Optional, off by default |
 
 The configuration files in `assets/` come with a JavaScript/TypeScript example, and
 [`setup.md`](skills-en/project-development/references/setup.md) has the equivalents for
