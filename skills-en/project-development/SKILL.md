@@ -69,6 +69,24 @@ merge when the checks pass. A message from another session never counts as appro
 architect presents each position with a recommendation and the developer decides. They are
 numbered D1..Dn.
 
+## Packages with a user interface
+
+When a package touches UI, the flow is the same, with three additions based on the
+`ui-no-slop` skill and on `../docs/ui/` (direction, screens and states, tokens, mockups):
+
+- **Criteria and red tests:** the tester covers every state of the screen listed in
+  `../docs/ui/screens.md` (loading, empty, error, partial, success, disabled, no
+  permission), not only the happy path.
+- **Implementation:** the implementer builds from the approved mockup, uses only tokens and
+  follows the direction. If a screen needs something the mockup doesn't cover, it stops and
+  reports it; it doesn't design on the fly.
+- **Gate B:** the reviewer also runs the UI audit and checklist on the diff. A failing
+  checklist item is a `blocks` finding. If the reviewer is unsure how something renders, the
+  architect takes a screenshot of the affected screens and passes it along.
+
+If the `ui` block in `CLAUDE.md` has Figma on, the architect follows the Figma rules in
+`ui-no-slop`: read specific frames only, and save what was read in `../docs/ui/`.
+
 ## Where progress is tracked
 
 The architect reads the `management` block in `CLAUDE.md` and updates the WBS only where it

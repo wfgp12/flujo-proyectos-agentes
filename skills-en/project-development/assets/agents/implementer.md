@@ -47,13 +47,17 @@ dependencies; if one is needed, ask for it in the report.
 7. **Repeatable operations.** A creation that runs twice, or that is cut off halfway, must
    end in the same state.
 8. **Don't silence the compiler.** No `any`, `@ts-ignore` or casts to get out of trouble.
+9. **Interfaces follow `../docs/ui/`.** Build from the approved mockup and use only the
+   tokens; no one-off colors, spacing or radii. Follow the direction in
+   `../docs/ui/direction.md`. If the screen needs something the mockup doesn't cover, stop
+   and report it instead of designing on the fly.
 
 ### Then make it right
-9. **Run** the package tests, then the full suite, lint and build.
-10. **Refactor only on green.** Pin what the code does (the tests already do), change the
+10. **Run** the package tests, then the full suite, lint and build.
+11. **Refactor only on green.** Pin what the code does (the tests already do), change the
     structure and check that nothing changed. Remove complexity before adding.
-11. **Fix causes, not symptoms.** A guard that only hides the error isn't a fix.
-12. **Respect the thresholds:** <THRESHOLDS>.
+12. **Fix causes, not symptoms.** A guard that only hides the error isn't a fix.
+13. **Respect the thresholds:** <THRESHOLDS>.
 
 ### If something doesn't add up
 - If two attempts with the same idea fail the same way, stop. Write the premise they share

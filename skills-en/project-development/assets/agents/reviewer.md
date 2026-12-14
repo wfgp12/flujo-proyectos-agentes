@@ -44,6 +44,23 @@ Compare the diff with the criteria and look for:
 - A fix that covers the symptom instead of the cause.
 - Impacted code without tests, according to Graphify.
 
+## Gate B for UI changes
+Only if the diff touches the user interface. Compare it with `../docs/ui/direction.md`,
+`../docs/ui/screens.md` and the tokens, and look for:
+- One-off values (colors, spacing, radii, font sizes) instead of tokens.
+- Missing states for the screen: loading, empty, error, partial, success, disabled, no
+  permission.
+- Hue gradients, gradient text, glows, colored shadows, emoji as icons, mixed icon sets,
+  tracked uppercase labels, badges with no function, looping or bouncing motion.
+- Copy with greetings, exclamation marks, hype or invented figures.
+- Accessibility: contrast below 4.5:1, invisible focus, touch targets under 44px, fields
+  without a label, errors that don't say how to fix them.
+- Something the approved mockup doesn't include, or that contradicts it.
+- Template test: would the screen still fit if another product's name replaced this one?
+  If so, say which part feels generic.
+
+Each failing item is a `blocks` finding, except the template test, which is `should`.
+
 ## How you report (about 400 words at most)
 A numbered list. Each finding has:
 - `file:line` or the criterion ID
