@@ -2,27 +2,38 @@
 
 **Español** · [English](README.en.md)
 
-Tres skills para Claude que llevan un proyecto de software desde la idea hasta la entrega:
-planeación con documentación justa, desarrollo con agentes aislados y pruebas primero, y
-una auditoría final de seguridad y calidad.
+Cuatro skills para Claude que llevan un proyecto de software desde la idea hasta la
+entrega: planeación con documentación justa, diseño de interfaz que no parece hecho por IA,
+desarrollo con agentes aislados y pruebas primero, y una auditoría final de seguridad y
+calidad.
 
 ```mermaid
 flowchart LR
-    A[proyecto-inicio<br/>requisitos, dominio,<br/>arquitectura, plan] --> B[proyecto-desarrollo<br/>arquitecto + tester,<br/>implementador, revisor]
-    B --> C[proyecto-auditoria<br/>seguridad, pruebas,<br/>RNF, cierre]
+    A[project-kickoff<br/>requisitos, dominio,<br/>arquitectura, plan] --> B[project-development<br/>arquitecto + tester,<br/>implementador, revisor]
+    B --> C[project-audit<br/>seguridad, pruebas,<br/>RNF, cierre]
     C -- hallazgos como paquetes fix/ --> B
+    U[ui-no-slop<br/>dirección, estados,<br/>mockups, auditoría de UI] -.-> A
+    U -.-> B
+    U -.-> C
 ```
 
 ## Las skills
 
 | Skill | Cuándo se usa | Qué produce |
 |---|---|---|
-| [`proyecto-inicio`](skills/proyecto-inicio/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en el repo, Notion o GitHub Projects; un `CLAUDE.md` por repo |
-| [`proyecto-desarrollo`](skills/proyecto-desarrollo/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
-| [`proyecto-auditoria`](skills/proyecto-auditoria/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
+| [`project-kickoff`](skills/project-kickoff/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en el repo, Notion o GitHub Projects; un `CLAUDE.md` por repo |
+| [`project-development`](skills/project-development/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
+| [`project-audit`](skills/project-audit/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
+| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | En la fase 5 de la planeación, en cada PR con interfaz (gate B del revisor) y en la auditoría; también sola | `docs/ui/` con dirección, pantallas y estados, tokens y mockups HTML; auditorías de UI con checklist y prueba de plantilla |
 
-La versión en inglés está en [`skills-en/`](skills-en) (`project-kickoff`,
-`project-development`, `project-audit`), con el mismo contenido.
+Las instrucciones de las skills están en inglés, el idioma más consistente para los modelos
+y las herramientas. Aun así, las skills responden y escriben la documentación en el idioma
+de quien las usa: si les hablas en español, todo sale en español. La versión anterior en
+español (`proyecto-inicio`, `proyecto-desarrollo`, `proyecto-auditoria`) queda en el tag
+[`v1-es`](https://github.com/wfgp12/flujo-proyectos-agentes/tree/v1-es).
+
+`ui-no-slop` está adaptada de [unslop](https://github.com/heydamir/unslop) de Damir
+Sokolovsky, licencia CC BY 4.0.
 
 ## Ideas centrales
 
@@ -33,7 +44,7 @@ La versión en inglés está en [`skills-en/`](skills-en) (`project-kickoff`,
   (el repo, Notion o GitHub Projects, a elección), la API en OpenAPI generado
   desde el código y los diagramas como código (Mermaid o Archify). Está alineado con la
   Guía del PMBOK, 8.ª edición, y adaptado a proyectos pequeños
-  ([mapeo](skills/proyecto-inicio/references/pmbok8.md)).
+  ([mapeo](skills/project-kickoff/references/pmbok8.md)).
 - **Las pruebas son la especificación.** Un agente `tester` escribe criterios y pruebas en
   su propio worktree, sin ver la implementación. Un `implementador` escribe el código hasta
   que pasen, sin poder tocarlas. Un `revisor` de solo lectura busca lo que se escapa. Un
@@ -77,7 +88,7 @@ organización lo permite. También vienen adjuntos en cada
 
 | Herramienta | Para qué | Obligatoria |
 |---|---|---|
-| Claude Code | Arquitecto y subagentes, hooks, worktrees | Sí, para `proyecto-desarrollo` |
+| Claude Code | Arquitecto y subagentes, hooks, worktrees | Sí, para `project-development` |
 | GitHub + GitHub Actions | PR, checks obligatorios, auto-merge | Sí |
 | SonarCloud | Quality gate | Recomendada |
 | Herramienta de mutación del stack | Stryker, PIT, mutmut, cargo-mutants, etc. | Recomendada |
@@ -85,7 +96,7 @@ organización lo permite. También vienen adjuntos en cada
 | GitHub Projects | Tareas trazadas hasta su PR | Opcional; se activa en la planeación |
 | Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |
 | Archify | Diagramas visuales | Opcional |
-| Figma (conector MCP) | Wireframes | Opcional |
+| Figma (conector MCP) | Leer diseños existentes, sincronizar tokens, mostrar mockups aprobados (`ui-no-slop`) | Opcional, apagado por defecto |
 
 ### El stack lo eliges tú
 
@@ -96,20 +107,20 @@ decisión queda registrada en un ADR.
 
 Los nombres de tecnologías que aparecen en las plantillas son solo ejemplos. Los archivos
 de configuración (`assets/`) traen un ejemplo para JavaScript/TypeScript, y
-[`configuracion.md`](skills/proyecto-desarrollo/references/configuracion.md) tiene la
-tabla de equivalencias para Python, Java, .NET, Go, Rust y PHP. Los marcadores `<ASÍ>`
+[`setup.md`](skills/project-development/references/setup.md) tiene la
+tabla de equivalencias para Python, Java, .NET, Go, Rust y PHP. Los marcadores `<LIKE_THIS>`
 indican qué completar.
 
 ## Estructura
 
 ```
 skills/
-├── proyecto-inicio/       SKILL.md + references/ (plantillas de docs, gestión, Notion, PMBOK 8)
-├── proyecto-desarrollo/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
+├── project-kickoff/       SKILL.md + references/ (plantillas de docs, gestión, Notion, PMBOK 8)
+├── project-development/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
 │                          configuración) + assets/ (agentes, hook, settings.json, ci.yml)
-└── proyecto-auditoria/    SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
-skills-en/                 Las mismas tres skills en inglés: project-kickoff, project-development, project-audit
-scripts/empaquetar.sh      Genera los .skill (español e inglés) para subirlos a Claude
+├── project-audit/         SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
+└── ui-no-slop/            SKILL.md (dirección, modos crear y revisar, pasadas, checklist)
+scripts/empaquetar.sh      Genera los .skill para subirlos a Claude
 ```
 
 ## Un ejemplo real
