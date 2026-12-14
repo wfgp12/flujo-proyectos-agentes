@@ -20,17 +20,18 @@ flowchart LR
 
 | Skill | When to use it | What it produces |
 |---|---|---|
-| [`project-kickoff`](skills-en/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in the repo, Notion or GitHub Projects; a `CLAUDE.md` per repo |
-| [`project-development`](skills-en/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
-| [`project-audit`](skills-en/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
-| [`ui-no-slop`](skills-en/ui-no-slop/SKILL.md) | In kickoff phase 5, in every UI PR (reviewer gate B) and in the audit; also on its own | `docs/ui/` with direction, screens and states, tokens and HTML mockups; UI audits with a checklist and the template test |
+| [`project-kickoff`](skills/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in the repo, Notion or GitHub Projects; a `CLAUDE.md` per repo |
+| [`project-development`](skills/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
+| [`project-audit`](skills/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
+| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | In kickoff phase 5, in every UI PR (reviewer gate B) and in the audit; also on its own | `docs/ui/` with direction, screens and states, tokens and HTML mockups; UI audits with a checklist and the template test |
 
 `ui-no-slop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir
-Sokolovsky, CC BY 4.0. For now it is available in English only.
+Sokolovsky, CC BY 4.0.
 
-The Spanish originals are in [`skills/`](skills) (`proyecto-inicio`,
-`proyecto-desarrollo`, `proyecto-auditoria`). Both sets have the same content; install the
-one in your language. They have different names, so they can also coexist.
+The instructions are written in English, which is the most consistent language for
+models and tools. The skills still answer and write documentation in the language of the
+person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-desarrollo`,
+`proyecto-auditoria`) is kept in the [`v1-es`](https://github.com/wfgp12/flujo-proyectos-agentes/tree/v1-es) tag.
 
 ## Core ideas
 
@@ -41,7 +42,7 @@ one in your language. They have different names, so they can also coexist.
   (the repo, Notion or GitHub Projects, by choice), the API in OpenAPI
   generated from the code and diagrams as code (Mermaid or Archify). Aligned with the PMBOK
   Guide, 8th edition, tailored to small projects
-  ([mapping](skills-en/project-kickoff/references/pmbok8.md)).
+  ([mapping](skills/project-kickoff/references/pmbok8.md)).
 - **Tests are the specification.** A `tester` agent writes criteria and tests in its own
   worktree, without seeing the implementation. An `implementer` writes the code until they
   pass, without being able to touch them. A read-only `reviewer` looks for what slips
@@ -63,12 +64,12 @@ one in your language. They have different names, so they can also coexist.
 ## Installation
 
 ### Claude Code
-Copy the folders from `skills-en/` into your skills folder: the personal one
+Copy the folders from `skills/` into your skills folder: the personal one
 (`~/.claude/skills/`) or the project one (`.claude/skills/`).
 
 ```bash
 git clone https://github.com/wfgp12/flujo-proyectos-agentes.git
-cp -r flujo-proyectos-agentes/skills-en/* ~/.claude/skills/
+cp -r flujo-proyectos-agentes/skills/* ~/.claude/skills/
 ```
 
 ### Claude (web, desktop or mobile)
@@ -95,7 +96,7 @@ organization allows it. They are also attached to each
 | Figma (MCP connector) | Reading existing designs, syncing tokens, showing approved mockups (`ui-no-slop`) | Optional, off by default |
 
 The configuration files in `assets/` come with a JavaScript/TypeScript example, and
-[`setup.md`](skills-en/project-development/references/setup.md) has the equivalents for
+[`setup.md`](skills/project-development/references/setup.md) has the equivalents for
 Python, Java, .NET, Go, Rust and PHP. `<LIKE_THIS>` placeholders show what to fill in.
 
 ## A real example
