@@ -33,6 +33,7 @@ reviewer exists: whoever built something isn't a good judge of what slipped past
 | 4. Dynamic and client security | Baseline scan against the test environment, headers, CORS, limits, token storage on web and mobile | `references/security.md` §5–6 |
 | 5. Tests | Full suite, full mutation, coverage, FR → criterion → test traceability, e2e of critical flows | `references/testing.md` §1–5 |
 | 6. NFRs and quality | Performance, accessibility, quality gate, complexity and duplication | `references/testing.md` §6–7 |
+| 6b. Interface | `ui-no-slop` REVIEW mode on the main screens: audit, every state, checklist and template test, compared with `docs/ui/` | `ui-no-slop` skill |
 | 7. Operations | Deployment, variables, backups, logs, rollback plan | `references/security.md` §7 |
 | 8. Report | Findings with severity and recommendation | `references/report.md` |
 | 9. Closing | Closure document and lessons learned | `references/report.md` §3 |
@@ -58,6 +59,9 @@ The closing in phase 9 starts from that file, not from memory.
 | High | Exploitable with a normal account, or a mandatory FR or NFR isn't met | Blocks delivery |
 | Medium | Needs uncommon conditions, or degrades quality or performance | Planned before the next module |
 | Low | Hardening or good practice | Improvement list |
+
+Interface findings are usually Medium or Low. An accessibility failure that breaks a
+mandatory NFR, or a missing error or permission state that hides data loss, is High.
 
 ## Output
 - `docs/audit/<date>/report.md` with the template in `references/report.md`.
