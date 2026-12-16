@@ -47,6 +47,10 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
   worktree, without seeing the implementation. An `implementer` writes the code until they
   pass, without being able to touch them. A read-only `reviewer` looks for what slips
   through. A hook and a CI job enforce those lanes.
+- **A mode per package.** In simple packages (light mode) the architect implements and
+  self-reviews, and the tester still writes the tests. In risky ones (isolated mode) the
+  implementer and the reviewer step in. That spends fewer tokens without losing the split
+  between who tests and who codes.
 - **Separate contexts.** The architect coordinates and is the only one that talks to the
   developer. Each subagent receives only what it needs.
 - **Quality measured in the CI.** Coverage, mutation, complexity and duplication with
