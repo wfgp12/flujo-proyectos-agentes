@@ -70,6 +70,8 @@ the boundary, language for comments, API documentation.>
 ## 8. Working model
 Work follows the `project-development` skill: an architect plus the subagents `tester`
 (worktree `../<repo>-tester`), `implementer` and `reviewer`, defined in `.claude/agents/`.
+Each package runs in light mode (the architect implements and self-reviews) or isolated
+mode (implementer and reviewer subagents); the developer confirms it when it opens.
 The hook `.claude/hooks/test-guard.mjs` and the CI job `protected-tests` enforce the lanes.
 
 ## 9. Git
