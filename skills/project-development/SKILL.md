@@ -20,9 +20,9 @@ patterns and the CI using the table in `references/setup.md`.
 
 | Role | What it is | Writes | Doesn't touch |
 |---|---|---|---|
-| **Architect** | Main session, the only one that talks to the developer | Documentation, `.claude/`, `../coordination/`, commits, PRs | Production code, tests, criteria |
+| **Architect** | Main session, the only one that talks to the developer | Documentation, `.claude/`, `../coordination/`, commits, PRs; production code only in light mode | Tests, criteria; production code in isolated mode |
 | **tester** | Subagent in its worktree `../<repo>-tester` | `criteria/`, tests | Production code; anything outside its worktree |
-| **implementer** | Subagent in the repo folder | Production code | Tests and criteria |
+| **implementer** | Subagent in the repo folder, isolated mode only | Production code | Tests and criteria |
 | **reviewer** | Read-only subagent on a cheaper model | Nothing: returns findings | Everything |
 
 Why the implementer doesn't do full TDD: in TDD the same person writes the test and the
@@ -34,22 +34,44 @@ makes the smallest change that passes them and refactors only on green.
 The architect role in detail is in `references/architect-role.md`. Read it when the session
 starts.
 
+## Working mode per package
+
+Every subagent starts cold and rereads `CLAUDE.md`, the docs and the module, so each one
+costs tokens. The isolation worth paying for is the tester's: tests written from the
+criteria, without the implementation in mind. The rest is paid only where an error is
+expensive. When opening a package, the architect proposes a mode with one line of reason and
+**the developer confirms it**.
+
+| | Light | Isolated |
+|---|---|---|
+| For | Simple packages, criteria and requirements: CRUD, simple screens, adjustments | Money, security, concurrency, cascading deletes, mass renames, anything the developer marks as risky |
+| Criteria and red tests | `tester` subagent, no gate A | `tester` subagent, gate A from the reviewer |
+| Implementation | The architect, following `assets/agents/implementer.md` | `implementer` subagent |
+| Gate B | The architect's self-review with the checklist in `references/architect-role.md`; one line in the report | `reviewer` subagent; a `blocks` finding stops the code commits |
+| Mutation | Only in the CI | One scoped run on the changed files (step 4) |
+
+In both modes the tests stay protected the same way: the hook doesn't let anyone but the
+tester write them, and the CI job `protected-tests` keeps them in their own `test:` commit.
+If a light package turns out to touch something risky, the architect stops and proposes
+switching it to isolated.
+
 ## Flow per WBS package
 
 One package at a time. Don't chain the next one without the developer's OK or a notice
 from the other repo's architect.
 
-1. **Criteria.** The architect sets the package to In progress in the WBS and creates `feature/<code>-<name>` from `origin/main` in the
-   tester's worktree and launches the `tester` in criteria mode. The reviewer runs gate A
-   if the package is risky. **The developer approves the criteria.**
+1. **Criteria.** The architect proposes the working mode, sets the package to In progress in the WBS and creates `feature/<code>-<name>` from `origin/main` in the
+   tester's worktree and launches the `tester` in criteria mode. In isolated mode, the
+   reviewer runs gate A. **The developer approves the mode and the criteria.**
 2. **Red tests.** The `tester` writes the tests and confirms they fail for the expected
-   reason. Gate A from the reviewer if risky. **The developer approves the red tests.** The
-   architect makes the `test:` commit and pushes the branch.
+   reason. In isolated mode, gate A from the reviewer. **The developer approves the red
+   tests.** The architect makes the `test:` commit and pushes the branch.
 3. **Implementation.** The tester's worktree goes back to `origin/main` in detached mode.
-   The architect opens the branch in its folder and launches the `implementer`.
-4. **Verification.** The architect runs the full suite, lint, build and mutation on the
-   changed files. Gate B from the reviewer. Then it makes the `feat:`, `fix:` or
-   `refactor:` commits.
+   The architect opens the branch in its folder and launches the `implementer` (isolated)
+   or implements it itself under the same rules (light).
+4. **Verification.** The architect runs the full suite, lint and build, plus mutation on
+   the changed files in isolated mode. Gate B: the reviewer (isolated) or the architect's
+   self-review (light). Then it makes the `feat:`, `fix:` or `refactor:` commits.
 5. **PR and merge.** The architect opens the PR to `main` (with `Closes #<issue>` if GitHub
    Projects is on), watches the CI and turns on
    auto-merge. When everything passes, it merges by itself.
@@ -59,7 +81,7 @@ from the other repo's architect.
    updated, notice to the other architect, a 6-line report to the developer and, if
    something worth learning happened, an entry in `../coordination/lessons.md`.
 
-**What the developer always approves:** the criteria and their decisions; the red tests;
+**What the developer always approves:** the working mode; the criteria and their decisions; the red tests;
 anything out of scope, destructive, or that adds or changes dependencies or the stack.
 
 **What doesn't need their approval:** commits, push, opening the PR, fixing the CI and the
@@ -77,11 +99,11 @@ When a package touches UI, the flow is the same, with three additions based on t
 - **Criteria and red tests:** the tester covers every state of the screen listed in
   `../docs/ui/screens.md` (loading, empty, error, partial, success, disabled, no
   permission), not only the happy path.
-- **Implementation:** the implementer builds from the approved mockup, uses only tokens and
+- **Implementation:** whoever implements (implementer or architect) builds from the approved mockup, uses only tokens and
   follows the direction. If a screen needs something the mockup doesn't cover, it stops and
   reports it; it doesn't design on the fly.
-- **Gate B:** the reviewer also runs the UI audit and checklist on the diff. A failing
-  checklist item is a `blocks` finding. If the reviewer is unsure how something renders, the
+- **Gate B:** the reviewer (or the architect, in light mode) also runs the UI audit and
+  checklist on the diff. A failing checklist item is a `blocks` finding. If the reviewer is unsure how something renders, the
   architect takes a screenshot of the affected screens and passes it along.
 
 If the `ui` block in `CLAUDE.md` has Figma on, the architect follows the Figma rules in
