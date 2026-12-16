@@ -49,6 +49,10 @@ Sokolovsky, licencia CC BY 4.0.
   su propio worktree, sin ver la implementación. Un `implementador` escribe el código hasta
   que pasen, sin poder tocarlas. Un `revisor` de solo lectura busca lo que se escapa. Un
   hook y un job del CI hacen cumplir esos carriles.
+- **Modo por paquete.** En los paquetes sencillos (modo ligero) el arquitecto implementa y
+  se autorrevisa, y el tester sigue escribiendo las pruebas. En los de riesgo (modo
+  aislado) entran el implementador y el revisor. Así se gastan menos tokens sin perder la
+  separación entre quien prueba y quien programa.
 - **Contextos separados.** El arquitecto coordina y es el único que habla con el
   desarrollador. Cada subagente recibe solo lo que necesita.
 - **Calidad medida en el CI.** Cobertura, mutación, complejidad y duplicación
