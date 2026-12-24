@@ -48,6 +48,9 @@ Sokolovsky, licencia CC BY 4.0.
 - **Preguntar antes de aprobar.** Los requisitos y el dominio pasan por una entrevista en
   rondas cortas que busca huecos y contradicciones. Adapta la idea de
   [grilling](https://github.com/mattpocock/skills), de Matt Pocock.
+- **Estimar con datos propios.** Horas por paquete, costo, reserva y, si hay un cliente,
+  cotización. La tarifa y el margen los pone quien lleva el proyecto, y lo estimado se
+  corrige con las horas reales ([guía](skills/project-kickoff/references/estimation.md)).
 - **Las pruebas son la especificación.** Un agente `tester` escribe criterios y pruebas en
   su propio worktree, sin ver la implementación. Un `implementador` escribe el código hasta
   que pasen, sin poder tocarlas. Un `revisor` de solo lectura busca lo que se escapa. Un

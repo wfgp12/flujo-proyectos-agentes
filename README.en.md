@@ -46,6 +46,9 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
 - **Ask before approving.** Requirements and domain go through an interview in short rounds
   that looks for gaps and contradictions. It adapts the idea of Matt Pocock's
   [grilling](https://github.com/mattpocock/skills).
+- **Estimate with your own data.** Hours per package, cost, reserve and, with a client, a
+  quote. Whoever runs the project sets the rate and markup, and estimates are corrected
+  with real hours ([guide](skills/project-kickoff/references/estimation.md)).
 - **Tests are the specification.** A `tester` agent writes criteria and tests in its own
   worktree, without seeing the implementation. An `implementer` writes the code until they
   pass, without being able to touch them. A read-only `reviewer` looks for what slips
