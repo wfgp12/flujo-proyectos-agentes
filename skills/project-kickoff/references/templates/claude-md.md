@@ -72,6 +72,8 @@ Work follows the `project-development` skill: an architect plus the subagents `t
 (worktree `../<repo>-tester`), `implementer` and `reviewer`, defined in `.claude/agents/`.
 Each package runs in light mode (the architect implements and self-reviews) or isolated
 mode (implementer and reviewer subagents); the developer confirms it when it opens.
+<Only with a user interface:> the `qa` subagent uses the running app when a module closes
+and before risky UI changes merge.
 The hook `.claude/hooks/test-guard.mjs` and the CI job `protected-tests` enforce the lanes.
 
 ## 9. Git
