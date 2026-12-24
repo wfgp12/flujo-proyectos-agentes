@@ -70,8 +70,8 @@ phase that uses it, not all of them up front.
 |---|---|---|---|
 | 0. Discovery | Initiating | Interview notes and a validated problem | The developer confirms the problem and the actors |
 | 1. Charter | Initiating | `01-charter.md` | Charter approved |
-| 2. Requirements | Planning | `02-requirements.md` | FR and NFR approved, with explicit exclusions |
-| 3. Domain | Planning | `03-domain.md` | Glossary and invariants approved |
+| 2. Requirements | Planning | `02-requirements.md` | Interview closed; FR and NFR approved, with explicit exclusions |
+| 3. Domain | Planning | `03-domain.md` | Interview closed; glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
 | 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | Direction and key screens approved |
 | 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS and quality thresholds approved |
@@ -122,6 +122,7 @@ Use `references/templates/02-requirements.md`.
   that isn't in the FRs.
 - Later scope changes are recorded in the "Change log" and, if they change the
   architecture, with an ADR.
+- Before asking for approval, run the interview below on the draft.
 
 ### Phase 3: domain
 
@@ -134,6 +135,33 @@ domain so illegal states can't be represented comes in:
   schema, in the type or in the service.
 - Business rules, each with at least one verifiable numeric example.
 - Closed enumerations.
+- Before asking for approval, run the interview below on the draft.
+
+### Interview before approving phases 2 and 3
+
+A draft that reads well can still hide decisions nobody made, and they cost far more once
+there is code. Question the draft until nothing is silently assumed:
+
+1. **Look for gaps**, and ask only about the ones that apply:
+   - Requirements: what happens when each action fails or is repeated, who can do it and
+     who can't, FRs that contradict each other, UI languages, data the user can edit or
+     delete, what is left out.
+   - Domain: required and optional fields, limits and formats, rounding, dates and time
+     zone, which rule wins when two apply, states that must never exist.
+2. **Look up facts yourself** in the documents, the reference artifact or the web. Only
+   decisions go to the developer, and only they make them.
+3. **Ask in rounds** of one to four questions, only those that can be answered now. If one
+   depends on another that is still open, it waits for a later round.
+4. **Recommend an answer** with its reason when there are real options. If the question is
+   about how the user's problem or business works, ask it open, without suggesting one.
+5. **Write each answer** where it belongs as soon as it is settled: `02-requirements.md`,
+   `03-domain.md` or the exclusions. What the developer can't answer yet is marked
+   `> Pending decision:`.
+6. **Close it** when no gap is left that would change an FR, a rule or the data model.
+   Summarize what was decided and what is pending, and ask for approval.
+
+Match the depth to the project: one short round is enough for a small one. The developer
+can end it at any time; whatever is left open becomes a pending decision.
 
 ### Phase 4: architecture, stack and ADRs
 
