@@ -59,6 +59,9 @@ Sokolovsky, licencia CC BY 4.0.
   se autorrevisa, y el tester sigue escribiendo las pruebas. En los de riesgo (modo
   aislado) entran el implementador y el revisor. Así se gastan menos tokens sin perder la
   separación entre quien prueba y quien programa.
+- **Usar la app, no solo probarla.** Un agente `qa` la recorre en el navegador como una
+  persona al cerrar cada módulo y antes de cambios delicados de interfaz. Cada fallo
+  confirmado se convierte en una prueba antes de arreglarse.
 - **Contextos separados.** El arquitecto coordina y es el único que habla con el
   desarrollador. Cada subagente recibe solo lo que necesita.
 - **Calidad medida en el CI.** Cobertura, mutación, complejidad y duplicación
@@ -102,6 +105,7 @@ organización lo permite. También vienen adjuntos en cada
 | GitHub + GitHub Actions | PR, checks obligatorios, auto-merge | Sí |
 | SonarCloud | Quality gate | Recomendada |
 | Herramienta de mutación del stack | Stryker, PIT, mutmut, cargo-mutants, etc. | Recomendada |
+| Herramienta de navegador | Playwright MCP, agent-browser u otra, para el agente `qa` | Solo si hay interfaz |
 | Notion (conector MCP) | EDT y cronograma | Opcional; se activa en la planeación |
 | GitHub Projects | Tareas trazadas hasta su PR | Opcional; se activa en la planeación |
 | Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |

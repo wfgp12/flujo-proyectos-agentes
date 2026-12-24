@@ -57,6 +57,9 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
   self-reviews, and the tester still writes the tests. In risky ones (isolated mode) the
   implementer and the reviewer step in. That spends fewer tokens without losing the split
   between who tests and who codes.
+- **Use the app, don't just test it.** A `qa` agent walks through it in the browser like a
+  person when a module closes and before delicate UI changes. Every confirmed failure
+  becomes a test before it is fixed.
 - **Separate contexts.** The architect coordinates and is the only one that talks to the
   developer. Each subagent receives only what it needs.
 - **Quality measured in the CI.** Coverage, mutation, complexity and duplication with
@@ -99,6 +102,7 @@ organization allows it. They are also attached to each
 | GitHub + GitHub Actions | PRs, required checks, auto-merge | Yes |
 | SonarCloud | Quality gate | Recommended |
 | Your stack's mutation tool | Stryker, PIT, mutmut, cargo-mutants, etc. | Recommended |
+| Browser tool | Playwright MCP, agent-browser or another, for the `qa` agent | Only with an interface |
 | Notion (MCP connector) | WBS and schedule | Optional; turned on during planning |
 | GitHub Projects | Tasks traced to their PRs | Optional; turned on during planning |
 | Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
