@@ -48,16 +48,16 @@ Each piece of data lives in one place:
 ```markdown
 ## 1 Authentication
 
-| Code | Package | Level | Repo | FR | Depends on | Start | End | Status | PR |
-|---|---|---|---|---|---|---|---|---|---|
-| 1.1.1 | Set up the identity provider | Package | backend | FR-01 | — | 2026-01-05 | 2026-01-06 | Pending | |
+| Code | Package | Level | Repo | FR | Depends on | Est. h | Real h | Start | End | Status | PR |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.1.1 | Set up the identity provider | Package | backend | FR-01 | — | 7 | | 2026-01-05 | 2026-01-06 | Pending | |
 ```
 
 - Each package's dictionary entry (deliverable, done criterion, assumptions) goes under
   the module's table, with the code as a subheading.
 - The schedule is the date columns. For a Gantt view, add a Mermaid `gantt` at the end of
   the file, generated from the table.
-- The architect updates Status and PR when closing each package, in a `docs:` commit inside
+- The architect updates Status, PR and Real h when closing each package, in a `docs:` commit inside
   the package's own PR.
 
 ## GitHub Projects
@@ -84,6 +84,7 @@ FRs.
 | Code | Text | `1.1.1` |
 | Module | Single select | `0 Management`, `1 Authentication`, ... |
 | Start, End | Date | Schedule in the Roadmap view (only if Notion is off) |
+| Est. h, Real h | Number | Estimated and real hours (only if Notion is off) |
 | Iteration | Iteration | Optional, for sprints |
 
 ### Views
