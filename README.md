@@ -24,7 +24,7 @@ flowchart LR
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en el repo, Notion o GitHub Projects; un `CLAUDE.md` por repo |
 | [`project-development`](skills/project-development/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
 | [`project-audit`](skills/project-audit/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
-| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | En la fase 5 de la planeación, en cada PR con interfaz (gate B del revisor) y en la auditoría; también sola | `docs/ui/` con dirección, pantallas y estados, tokens y mockups HTML; auditorías de UI con checklist y prueba de plantilla |
+| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | En la fase 5 de la planeación, en cada PR con interfaz (gate B del revisor) y en la auditoría; también sola | `docs/ui/` con dirección, pantallas y estados, reglas de interacción, tokens y mockups HTML con recorrido de UX; auditorías de UI con checklist y prueba de plantilla |
 
 Las instrucciones de las skills están en inglés, el idioma más consistente para los modelos
 y las herramientas. Aun así, las skills responden y escriben la documentación en el idioma
@@ -133,7 +133,7 @@ skills/
 ├── project-development/   SKILL.md + references/ (rol del arquitecto, git, Graphify, coordinación,
 │                          configuración) + assets/ (agentes, hook, settings.json, ci.yml)
 ├── project-audit/         SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
-└── ui-no-slop/            SKILL.md (dirección, modos crear y revisar, pasadas, checklist)
+└── ui-no-slop/            SKILL.md (dirección, modos crear y revisar, pasadas, checklist) + references/ (UX e interacción)
 scripts/empaquetar.sh      Genera los .skill para subirlos a Claude
 ```
 

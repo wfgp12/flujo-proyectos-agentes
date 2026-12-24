@@ -23,7 +23,7 @@ flowchart LR
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | When starting a new project | `docs/` with charter, requirements, domain, C4 architecture, ADRs and plan; WBS in the repo, Notion or GitHub Projects; a `CLAUDE.md` per repo |
 | [`project-development`](skills/project-development/SKILL.md) | In the architect session, package by package | Code with approved criteria and tests, PRs to `main` with quality checks, small explained commits |
 | [`project-audit`](skills/project-audit/SKILL.md) | Before delivery, in a new session | Findings report (OWASP API Top 10, dependencies, secrets, mutation, e2e, NFRs) and project closure |
-| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | In kickoff phase 5, in every UI PR (reviewer gate B) and in the audit; also on its own | `docs/ui/` with direction, screens and states, tokens and HTML mockups; UI audits with a checklist and the template test |
+| [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | In kickoff phase 5, in every UI PR (reviewer gate B) and in the audit; also on its own | `docs/ui/` with direction, screens and states, interaction rules, tokens and HTML mockups with a UX walkthrough; UI audits with a checklist and the template test |
 
 `ui-no-slop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir
 Sokolovsky, CC BY 4.0.
