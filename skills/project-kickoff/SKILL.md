@@ -73,7 +73,7 @@ phase that uses it, not all of them up front.
 | 2. Requirements | Planning | `02-requirements.md` | Interview closed; FR and NFR approved, with explicit exclusions |
 | 3. Domain | Planning | `03-domain.md` | Interview closed; glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
-| 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | Direction and key screens approved |
+| 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | UX walkthrough done; direction and key screens approved |
 | 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS, estimate and quality thresholds approved; with a client, also the quote |
 | 7. Setup | Planning → Executing | CLAUDE.md per repo, repos and CI ready | Ready for `project-development` |
 
@@ -209,9 +209,10 @@ skill in CREATE mode up to its step 4C:
 2. **Screens and states**: each screen with its main task, primary action and every state
    (loading, empty, error, partial, success, disabled, no permission) in
    `docs/ui/screens.md`. Every FR with a UI is covered by at least one screen.
-3. **Mockups**: static HTML in `docs/ui/mockups/` for the key screens, approved by the
-   developer.
-4. **Tokens**: in `docs/ui/tokens/`, in the format of the chosen stack.
+3. **Mockups**: static HTML in `docs/ui/mockups/` for the key screens. Before the developer
+   approves them, walk through the main task of each one and simplify it.
+4. **Interaction rules**: those that apply to the platform, in `docs/ui/interaction.md`.
+5. **Tokens**: in `docs/ui/tokens/`, in the format of the chosen stack.
 
 Figma is optional. If it was turned on in phase 0, it is used to read existing designs and
 to show the approved mockups, never as the place to iterate; the repo remains the source
