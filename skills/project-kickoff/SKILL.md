@@ -74,7 +74,7 @@ phase that uses it, not all of them up front.
 | 3. Domain | Planning | `03-domain.md` | Interview closed; glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
 | 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | Direction and key screens approved |
-| 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS and quality thresholds approved |
+| 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS, estimate and quality thresholds approved; with a client, also the quote |
 | 7. Setup | Planning → Executing | CLAUDE.md per repo, repos and CI ready | Ready for `project-development` |
 
 ### Phase 0: discovery
@@ -93,6 +93,9 @@ questions at a time. Use AskUserQuestion when the answers can be listed.
 - Which languages, frameworks and services does the team know or prefer? Is any of them
   mandatory (because of a client, the company, a university) or ruled out?
 - What is explicitly out of scope?
+- Who is it for: a personal or academic project, an own product or a client who pays for
+  it? It decides how much is estimated and whether there is a quote
+  (`references/estimation.md`).
 - Managing the plan and tasks: do they want Notion for the WBS and schedule? Do they want
   GitHub Projects to trace tasks to their PRs? Both are optional and independent; with
   neither, everything lives in the repo. Suggest based on `references/management.md` and
@@ -229,6 +232,9 @@ Use `references/templates/05-plan.md` and `references/management.md`.
   on the approved mockups and tokens from phase 5.
 - The WBS dictionary lives with the WBS (Notion row body, issue body, or under the table in
   the repo). There is no separate `.docx`.
+- Estimate with `references/estimation.md`: hours per package always; cost, reserve and
+  quote depending on who the project is for. If a client wants a figure before this
+  phase, it is a range after phase 2, never a firm price.
 - `05-plan.md` holds stakeholders, risks, quality thresholds and communication rules. The
   quality thresholds go into the CI as they are.
 

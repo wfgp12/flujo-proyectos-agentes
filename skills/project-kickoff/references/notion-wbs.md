@@ -20,6 +20,7 @@ delivered, they are exported from Notion.
 | Repo | Multi-select | backend / frontend / docs |
 | Status | Status | Pending / In progress / Blocked / Done |
 | Start, End | Date | Schedule; timeline view |
+| Est. h, Real h | Number | Estimated and real hours (`estimation.md`) |
 | Depends on | Relation (same database) | Predecessors |
 | FR | Text | `FR-12, FR-13` for traceability |
 | Deliverable | Text | What exists when it is finished |

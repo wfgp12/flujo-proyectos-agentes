@@ -25,7 +25,7 @@ will be assessed academically.
 | Governance | ADRs, change log, phase gates, `05-plan.md` §6 |
 | Scope | `01-charter.md` (scope, exclusions), `02-requirements.md`, WBS (repo, Notion or GitHub Projects) |
 | Schedule | `docs/plan/wbs.md`, Notion timeline or GitHub Projects Roadmap |
-| Finance | Economic feasibility in the charter (service costs) |
+| Finance | Economic feasibility in the charter; hours in the WBS; cost, reserve and quote (`estimation.md`) |
 | Stakeholders | `05-plan.md` §2 |
 | Resources | Stack, services, agents and tools (architecture + CLAUDE.md) |
 | Risk | `05-plan.md` §3 |
