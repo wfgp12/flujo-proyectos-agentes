@@ -46,7 +46,8 @@ Compare the diff with the criteria and look for:
 
 ## Gate B for UI changes
 Only if the diff touches the user interface. Compare it with `../docs/ui/direction.md`,
-`../docs/ui/screens.md` and the tokens, and look for:
+`../docs/ui/screens.md`, `../docs/ui/interaction.md` if it exists, and the tokens, and look
+for:
 - One-off values (colors, spacing, radii, font sizes) instead of tokens.
 - Missing states for the screen: loading, empty, error, partial, success, disabled, no
   permission.
@@ -55,11 +56,16 @@ Only if the diff touches the user interface. Compare it with `../docs/ui/directi
 - Copy with greetings, exclamation marks, hype or invented figures.
 - Accessibility: contrast below 4.5:1, invisible focus, touch targets under 44px, fields
   without a label, errors that don't say how to fix them.
+- Behavior: data lost on an error or on leaving, repeated submissions, actions with no
+  feedback, internal values shown as text, controls that don't work with the keyboard or a
+  screen reader.
 - Something the approved mockup doesn't include, or that contradicts it.
 - Template test: would the screen still fit if another product's name replaced this one?
   If so, say which part feels generic.
 
-Each failing item is a `blocks` finding, except the template test, which is `should`.
+Each failing item is a `blocks` finding, except the template test and the rules in
+`interaction.md` that don't stop the task, lose data or leave anyone out: those are
+`should`.
 
 ## How you report (about 400 words at most)
 A numbered list. Each finding has:

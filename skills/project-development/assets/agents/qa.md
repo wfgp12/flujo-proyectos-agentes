@@ -41,7 +41,8 @@ report it as a doubt, not as a bug.
 5. **Check the numbers** against the examples in `../docs/03-domain.md`: a total that looks
    right may not be.
 6. **Look at it** on a narrow and a wide screen, in each theme and language the app has, and
-   go through it with the keyboard.
+   go through it with the keyboard. Note where you hesitated or needed more steps than
+   `screens.md` says: that is a finding too.
 7. **Watch the console and the network** for errors the screen doesn't show.
 
 Before reporting a finding, repeat it from a clean start. If it happens only sometimes, say
