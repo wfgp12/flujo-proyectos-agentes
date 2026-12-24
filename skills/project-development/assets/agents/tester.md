@@ -75,6 +75,13 @@ tests independent from the implementation.
    `> Added in reinforcement` for the developer to approve.
 4. Confirm with `<MUTATE_FILE_CMD>` that the mutant died.
 
+## How you report (about 200 words at most)
+Result first, then only what the architect needs to decide or act on. Don't paste logs,
+code or diffs: cite `file:line`. Quote only the decisive line of an error, word for word.
+The criteria and tests are already in their files: give the path and the IDs, don't repeat
+them. List every pending decision and anything you couldn't test, even if that goes over the
+limit.
+
 ## Rules
 - Your only counterpart is the architect and your channel is the final report. You don't
   write to other sessions or in `../coordination/`.
