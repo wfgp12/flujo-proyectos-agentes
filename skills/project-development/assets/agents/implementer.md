@@ -49,7 +49,8 @@ dependencies; if one is needed, ask for it in the report.
 8. **Don't silence the compiler.** No `any`, `@ts-ignore` or casts to get out of trouble.
 9. **Interfaces follow `../docs/ui/`.** Build from the approved mockup and use only the
    tokens; no one-off colors, spacing or radii. Follow the direction in
-   `../docs/ui/direction.md`. If the screen needs something the mockup doesn't cover, stop
+   `../docs/ui/direction.md` and the behavior rules in `../docs/ui/interaction.md`, if it
+   exists. If the screen needs something the mockup doesn't cover, stop
    and report it instead of designing on the fly.
 
 ### Then make it right
