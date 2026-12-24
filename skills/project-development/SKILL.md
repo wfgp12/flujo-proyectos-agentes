@@ -79,7 +79,9 @@ from the other repo's architect.
    the `tester`, never to the implementer, and its fix goes in a separate `test:` commit.
 7. **Closing.** Branch cleanup, package set to Done in the WBS with the PR link, `STATUS-<repo>.md`
    updated, notice to the other architect, a 6-line report to the developer and, if
-   something worth learning happened, an entry in `../coordination/lessons.md`.
+   something worth learning happened, an entry in `../coordination/lessons.md`. If the WBS
+   has estimated hours, ask the developer for the real ones; when a module closes, compare
+   both and report the new end date.
 
 **What the developer always approves:** the working mode; the criteria and their decisions; the red tests;
 anything out of scope, destructive, or that adds or changes dependencies or the stack.
