@@ -43,6 +43,9 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
   generated from the code and diagrams as code (Mermaid or Archify). Aligned with the PMBOK
   Guide, 8th edition, tailored to small projects
   ([mapping](skills/project-kickoff/references/pmbok8.md)).
+- **Ask before approving.** Requirements and domain go through an interview in short rounds
+  that looks for gaps and contradictions. It adapts the idea of Matt Pocock's
+  [grilling](https://github.com/mattpocock/skills).
 - **Tests are the specification.** A `tester` agent writes criteria and tests in its own
   worktree, without seeing the implementation. An `implementer` writes the code until they
   pass, without being able to touch them. A read-only `reviewer` looks for what slips

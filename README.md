@@ -45,6 +45,9 @@ Sokolovsky, licencia CC BY 4.0.
   desde el código y los diagramas como código (Mermaid o Archify). Está alineado con la
   Guía del PMBOK, 8.ª edición, y adaptado a proyectos pequeños
   ([mapeo](skills/project-kickoff/references/pmbok8.md)).
+- **Preguntar antes de aprobar.** Los requisitos y el dominio pasan por una entrevista en
+  rondas cortas que busca huecos y contradicciones. Adapta la idea de
+  [grilling](https://github.com/mattpocock/skills), de Matt Pocock.
 - **Las pruebas son la especificación.** Un agente `tester` escribe criterios y pruebas en
   su propio worktree, sin ver la implementación. Un `implementador` escribe el código hasta
   que pasen, sin poder tocarlas. Un `revisor` de solo lectura busca lo que se escapa. Un
