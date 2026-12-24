@@ -1,6 +1,6 @@
 ---
 name: ui-no-slop
-description: Designs interfaces from scratch, or audits and improves existing ones, so they don't look AI-generated. Sets a product-specific direction, runs ordered passes and ends with a final check. Use when creating screens, mockups or design tokens, or when reviewing a UI or a frontend PR.
+description: Designs interfaces from scratch, or audits and improves existing ones, so they are easy to use and don't look AI-generated. Sets a product-specific direction, walks through the UX, applies interaction and accessibility rules, runs ordered passes and ends with a final check. Use when creating screens, mockups or design tokens, or when reviewing a UI or a frontend PR.
 ---
 
 # UI without slop
@@ -19,7 +19,8 @@ the repo (`docs/ui/` and the code), and Figma is optional.
 
 Credits: the audit, direction and passes process is adapted from *unslop* by Damir
 Sokolovsky (@heydamir), licensed CC BY 4.0 (https://github.com/heydamir/unslop). This
-credit must stay in any copy or adaptation of this skill.
+credit must stay in any copy or adaptation of this skill. The interaction rules in
+`references/interaction.md` adapt Vercel's *Web Interface Guidelines* (MIT).
 
 ## Setup: optional integrations
 
@@ -110,9 +111,11 @@ uses it.
    and no permission. A design that only shows the happy path isn't finished.
 4. Define responsive behavior: what changes between widths and between mouse and touch,
    not only what stacks.
-5. Build a mockup or wireframe in static HTML (`docs/ui/mockups/`) and get the developer's
-   approval before moving on to components. With Figma on, take only the approved mockup
-   to Figma.
+5. Build a mockup or wireframe in static HTML (`docs/ui/mockups/`).
+6. Run the UX walkthrough on it (`references/interaction.md` §1), fix what it finds and
+   show the developer the result with the problems found. Get their approval before moving
+   on to components. With Figma on, take only the approved mockup to Figma.
+7. Save in `docs/ui/interaction.md` the interaction rules that apply to the platform.
 
 ### 4C. Tokens from the start
 
@@ -125,7 +128,7 @@ sync them as Figma variables.
 ### 5C. Build
 
 Build with real or realistic content (never "Lorem ipsum", "John Doe" or "+99% growth").
-Apply the passes while building, not afterwards.
+Apply the passes and the interaction rules while building, not afterwards.
 
 ### 6C. Final check
 
@@ -182,6 +185,9 @@ the screen). Check at least:
 - Invisible keyboard focus, touch targets under 44px, fields without a label, errors that
   don't say how to fix them.
 - Real content that breaks the design: long texts, large numbers, empty or huge lists.
+- The rules in `references/interaction.md` §2 and, on the web, §3. If the main task feels
+  long or confusing, also the walkthrough in §1. From a screenshot, say which rules
+  couldn't be checked.
 
 ### 4R. Diagnosis
 
@@ -247,6 +253,9 @@ Render the screen or take a screenshot and compare it with the audit and the dir
 - [ ] Tabular numbers; nested radii.
 - [ ] Every state designed (loading, empty, error, partial, success, disabled, no
       permission).
+- [ ] UX walkthrough done: the main task has no step that can't be justified.
+- [ ] No interaction rule broken that stops the task, loses data or leaves anyone out
+      (`references/interaction.md` §4).
 - [ ] Responsive behavior and keyboard navigation checked.
 - [ ] Real content, no invented figures or names.
 - [ ] No looping motion.
@@ -268,7 +277,8 @@ Structure in the repo (created by `project-kickoff`, or by this skill the first 
 ```
 docs/ui/
   direction.md      the five lines
-  screens.md        screens, main task, primary action, states
+  screens.md        screens, main task, primary action, states, UX walkthrough
+  interaction.md    interaction rules that apply to the platform
   tokens/           tokens in the stack's format
   mockups/          approved static HTML
 ```
