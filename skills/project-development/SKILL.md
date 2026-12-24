@@ -24,6 +24,7 @@ patterns and the CI using the table in `references/setup.md`.
 | **tester** | Subagent in its worktree `../<repo>-tester` | `criteria/`, tests | Production code; anything outside its worktree |
 | **implementer** | Subagent in the repo folder, isolated mode only | Production code | Tests and criteria |
 | **reviewer** | Read-only subagent on a cheaper model | Nothing: returns findings | Everything |
+| **qa** | Subagent that uses the running app, on a cheaper model; only in projects with an interface | Nothing: returns findings with steps and screenshots | Everything; it doesn't read the code either |
 
 Why the implementer doesn't do full TDD: in TDD the same person writes the test and the
 code. Here the tester writes the test without seeing the code, so it tests what the
@@ -111,6 +112,27 @@ When a package touches UI, the flow is the same, with three additions based on t
 If the `ui` block in `CLAUDE.md` has Figma on, the architect follows the Figma rules in
 `ui-no-slop`: read specific frames only, and save what was read in `../docs/ui/`.
 
+## Using the app before calling it done
+
+Green tests don't prove the app opens, or that a person can finish what they came to do.
+Driving a browser costs many tokens, so the depth depends on the moment:
+
+| When | Who | What |
+|---|---|---|
+| Any package with UI, in step 4 | Architect | Opens the app and walks the flow that changed |
+| Package that changes navigation, sign-in, the entry screen or the framework version, in step 4 | `qa` | The affected flows, on the built app, before the PR |
+| Closing a module, after its last package | `qa` | The module's main flows and how they connect with the previous ones |
+
+A module isn't closed with an open `blocks` finding. The architect confirms each finding by
+repeating its steps and brings the developer the ones that hold. Each one accepted goes back
+to the `tester`, who writes the criterion if it is missing and the red test that reproduces
+it; only then is it fixed. If it can't be tested automatically, the steps are kept in the
+criteria as a manual check. A bug the developer finds by hand follows the same path, plus an
+entry in the lessons log saying which gate should have caught it.
+
+The `qa` agent sees the web version. Real devices, stores, email and payments stay as manual
+checks, and the architect lists them for the developer when the module closes.
+
 ## Where progress is tracked
 
 The architect reads the `management` block in `CLAUDE.md` and updates the WBS only where it
@@ -175,7 +197,7 @@ mutation, SonarCloud and Graphify. With two repos, also the `../coordination/` f
 | `references/graphify.md` | Graphify usage per role |
 | `references/coordination.md` | Back ↔ front: contracts, status, handoffs, lessons |
 | `references/setup.md` | Setting up a repo |
-| `assets/agents/tester.md`, `implementer.md`, `reviewer.md` | Subagent definitions to copy into `.claude/agents/` |
+| `assets/agents/tester.md`, `implementer.md`, `reviewer.md`, `qa.md` | Subagent definitions to copy into `.claude/agents/` |
 | `assets/criteria-template.md` | Copy to `criteria/_template.md` |
 | `assets/hooks/test-guard.mjs` | Lanes hook |
 | `assets/settings.json` | Claude Code permissions and hook |

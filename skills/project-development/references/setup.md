@@ -36,6 +36,7 @@ folders, or let the CI job be the only guard.
 ```
 .claude/
 ├── agents/tester.md, implementer.md, reviewer.md   ← assets/agents/, with the <PLACEHOLDERS> filled in
+├── agents/qa.md                                    ← same, only in the repo with the interface
 ├── hooks/test-guard.mjs                            ← assets/hooks/
 └── settings.json                                   ← assets/settings.json (change REPO-tester)
 criteria/_template.md                               ← assets/criteria-template.md
@@ -45,6 +46,11 @@ criteria/_template.md                               ← assets/criteria-template
   file per pattern, not generic descriptions.
 - Test the hook before moving on: the implementer can't edit a test, the tester can't edit
   code and nobody else can write in the tester's worktree.
+- For `qa`: a browser tool (Playwright MCP, agent-browser or another the developer already
+  has), a test user with made-up data in a test environment, and an evidence folder in
+  `.gitignore`. Its credentials live in an ignored `.env` file, never in the agent. Check
+  that it can sign in; if the provider blocks automated sign-in, agree with the developer
+  on another way for the test environment only.
 
 ## 3. Tester worktree
 ```bash

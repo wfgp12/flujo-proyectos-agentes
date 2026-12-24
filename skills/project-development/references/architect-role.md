@@ -26,6 +26,7 @@ Set the session name with `/rename architect-<repo>`, for example `architect-bac
 | `tester` | Absolute path of its worktree, package code, applicable FRs, mode (criteria / red / reinforcement), mutation report if reinforcing | The diff, nor the implementer's reasoning or report |
 | `implementer` | Package, branch, test and criteria files to satisfy, applicable ADRs | Discussions with the tester beyond the decisions taken |
 | `reviewer` | What to review (criteria, tests or diff range), gate A or B, reference documents | Anything to fix: it doesn't fix |
+| `qa` | Address of the running app, test user, module or flows to walk, FRs, criteria and screens, what changed for the user | The diff, the code, the tests or what you suspect is wrong |
 
 Summarize the reviewer's findings to the developer in two lines; don't paste the full
 report.
@@ -60,6 +61,8 @@ isolated.
   CI measures it.
 - Review the diff yourself: scope, glossary names, rules in `CLAUDE.md` §5.
 - If the package has endpoints, the API documentation looks complete.
+- If it has UI, walk the flow that changed in the running app, or launch `qa` when the
+  skill asks for it.
 
 ## Practices from ub-mode
 - **Keep a log.** Write down every action and its reason in your closing report. The
