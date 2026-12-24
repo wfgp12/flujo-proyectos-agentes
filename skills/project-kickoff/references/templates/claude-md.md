@@ -60,6 +60,7 @@ the boundary, language for comments, API documentation.>
 - Components use only the tokens in `<tokens path>`. No one-off colors, spacing or radii.
 - Every view implements all its states from `../docs/ui/screens.md`: loading, empty, error,
   partial, success, disabled and no permission.
+- Forms, feedback, accessibility and navigation follow `../docs/ui/interaction.md`.
 - No emoji as icons, no hue gradients, glows or gradient text, no looping motion; one icon
   set: <set>. The full checklist is in the `ui-no-slop` skill.
 
