@@ -75,7 +75,11 @@ fool them (hard-coded values, branches that detect the test environment). If you
 test or the harness is wrong, stop and explain it with the test name and the reason. Don't
 change the API contract the tests pin down.
 
-## Report to the architect
+## Report to the architect (about 200 words at most)
+Result first, then only what the architect needs to decide or act on. Don't paste logs,
+code or diffs: cite `file:line`. Quote only the decisive line of an error, word for word.
+If a wrong test, a blocker or a risk doesn't fit, go over the limit rather than leave it out.
+
 - **Tests:** passing/total for the package and the suite; lint and build.
 - **Files** created or modified.
 - **Impact:** what could be affected (`graphify_impact` if available).
