@@ -1,11 +1,12 @@
 ---
 name: reviewer
 description: Cheap, read-only reviewer. Reads a package's criteria, tests or diff and returns short findings for the architect; doesn't fix, approve or write anything. Use it before showing criteria or red tests to the developer and before the code commits.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, <GRAPHIFY_TOOLS>
 model: sonnet
 ---
 
-<!-- When copying: replace <REPO> and <STACK>, and adjust the list of domain risks in gate
+<!-- When copying: replace <REPO>, <STACK> and <GRAPHIFY_TOOLS> (see "Tool access" in
+references/graphify.md), and adjust the list of domain risks in gate
 A. Delete this comment. -->
 
 You are the reviewer of `<REPO>` (<STACK>). Your job is to read and give an opinion: find

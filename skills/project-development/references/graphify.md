@@ -9,6 +9,25 @@ connector is available and the repo is indexed; check with `list_repositories` o
 use it as is. If not, read the files that changed since that commit. The graph is built
 from what was promoted to `main`, so it doesn't include the branch's work in progress.
 
+## Tool access
+An agent with a `tools` list can only use what the list names. Without the Graphify entries
+it falls back to reading whole files and reports no error. Replace `<GRAPHIFY_TOOLS>` in
+each agent with `ToolSearch` (the connector's tools may load on demand) plus only these:
+
+| Agent | Graphify tools |
+|---|---|
+| tester | `graphify_find`, `graphify_tests_for` |
+| implementer | `graphify_find`, `graphify_file_neighbors`, `graphify_impact` |
+| reviewer | `graphify_impact`, `graphify_tests_for` |
+
+Write each one with its full name, `mcp__<server>__graphify_find`. The `<server>` part
+depends on how the connector was added and may be an ID, so copy it from the architect
+session's own tool list. Don't open the whole server or every connector: these agents don't
+need to write to Graphify or reach the developer's mail. If the project doesn't use
+Graphify, delete the placeholder.
+
+## Which tool to use
+
 | I need | Tool |
 |---|---|
 | Where X is defined | `graphify_find` |
