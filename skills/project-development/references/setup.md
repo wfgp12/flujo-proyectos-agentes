@@ -80,6 +80,11 @@ the same branch to be checked out in two folders.
 - Connect the repo in Graphify and confirm it is indexed with `list_repositories`.
 - Add a line to `CLAUDE.md`: "To locate code use Graphify before reading whole files; see
   the `commitSha` rule in the `project-development` skill".
+- Give the tester, implementer and reviewer access as described in "Tool access" in
+  `graphify.md`.
+- Check it: ask each of the three to call one of its Graphify tools on a known symbol,
+  without grep, and report the tool's name and the file it returned. If the agent doesn't
+  have the tool, fix the name; if it was just edited, open a new session and repeat.
 
 ## 6. Coordination (only with more than one repo)
 - Create `../coordination/` as described in `coordination.md`.
