@@ -21,8 +21,9 @@ each agent with `ToolSearch` (the connector's tools may load on demand) plus onl
 | reviewer | `graphify_impact`, `graphify_tests_for` |
 
 Write each one with its full name, `mcp__<server>__graphify_find`. The `<server>` part
-depends on how the connector was added and may be an ID, so copy it from the architect
-session's own tool list. Don't open the whole server or every connector: these agents don't
+depends on how the connector was added, may be an ID and can differ between the desktop app
+and the terminal, so copy it from the tool list of an architect session in the client you
+work with. Don't open the whole server or every connector: these agents don't
 need to write to Graphify or reach the developer's mail. If the project doesn't use
 Graphify, delete the placeholder.
 
