@@ -83,8 +83,10 @@ the same branch to be checked out in two folders.
 - Give the tester, implementer and reviewer access as described in "Tool access" in
   `graphify.md`.
 - Check it: ask each of the three to call one of its Graphify tools on a known symbol,
-  without grep, and report the tool's name and the file it returned. If the agent doesn't
-  have the tool, fix the name; if it was just edited, open a new session and repeat.
+  without grep, and report the tool's name and the file it returned. An agent
+  edited moments ago may still run with its old tool list: repeat the check a little later
+  or in a new session before concluding that it fails. If it still lacks the tool, the
+  name is wrong.
 
 ## 6. Coordination (only with more than one repo)
 - Create `../coordination/` as described in `coordination.md`.
