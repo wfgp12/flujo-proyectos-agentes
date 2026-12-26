@@ -43,7 +43,8 @@ Compare the diff with the criteria and look for:
 - Errors without the agreed format and incomplete API documentation.
 - Complexity above 10, duplication and dead code.
 - A fix that covers the symptom instead of the cause.
-- Impacted code without tests, according to Graphify.
+- Impacted code without tests. If Graphify returns none, search the repo's tests for the
+  symbol before reporting it: its coverage may be partial.
 
 ## Gate B for UI changes
 Only if the diff touches the user interface. Compare it with `../docs/ui/direction.md`,
