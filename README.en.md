@@ -108,6 +108,7 @@ organization allows it. They are also attached to each
 | Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
 | Archify | Visual diagrams | Optional |
 | Figma (MCP connector) | Reading existing designs, syncing tokens, showing approved mockups (`ui-no-slop`) | Optional, off by default |
+| `emil` and `taste-skill` skills | Animations and gestures (`emil`); landing pages and portfolios (`taste-skill`) | Optional; used only if installed and needed |
 
 The configuration files in `assets/` come with a JavaScript/TypeScript example, and
 [`setup.md`](skills/project-development/references/setup.md) has the equivalents for
