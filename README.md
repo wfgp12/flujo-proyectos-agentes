@@ -111,6 +111,7 @@ organización lo permite. También vienen adjuntos en cada
 | Graphify (conector MCP) | Ubicar código e impacto sin leer archivos enteros | Opcional |
 | Archify | Diagramas visuales | Opcional |
 | Figma (conector MCP) | Leer diseños existentes, sincronizar tokens, mostrar mockups aprobados (`ui-no-slop`) | Opcional, apagado por defecto |
+| Skills `emil` y `taste-skill` | Animaciones y gestos (`emil`); landings y portafolios (`taste-skill`) | Opcionales; se usan solo si están instaladas y hacen falta |
 
 ### El stack lo eliges tú
 
