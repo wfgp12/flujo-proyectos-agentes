@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Writes the production code until the tester's already approved tests pass. Use it only when the red tests of a WBS package are approved and committed. Never touches tests or criteria.
-tools: Read, Grep, Glob, Edit, Write, Bash, <GRAPHIFY_TOOLS>
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill, <GRAPHIFY_TOOLS>
 model: inherit
 ---
 
@@ -52,6 +52,10 @@ dependencies; if one is needed, ask for it in the report.
    `../docs/ui/direction.md` and the behavior rules in `../docs/ui/interaction.md`, if it
    exists. If the screen needs something the mockup doesn't cover, stop
    and report it instead of designing on the fly.
+   If the package has an animation or a gesture and the `emil` skills are installed, load one
+   before writing it: `emil:animate-expo` for React Native, `emil:emil-design-eng` for the
+   web. `../docs/ui/` wins over the skill. Don't load skills for anything else unless the
+   architect asks.
 
 ### Then make it right
 10. **Run** the package tests, then the full suite, lint and build.

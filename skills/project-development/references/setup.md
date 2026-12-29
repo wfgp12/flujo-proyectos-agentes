@@ -46,6 +46,9 @@ criteria/_template.md                               ← assets/criteria-template
   file per pattern, not generic descriptions.
 - Test the hook before moving on: the implementer can't edit a test, the tester can't edit
   code and nobody else can write in the tester's worktree.
+- For the implementer in a repo with an interface: `Skill` is in its tools so it can load the
+  optional motion skills (see "Optional companion skills" in `ui-no-slop`). In a repo without
+  an interface, remove `Skill` and that paragraph.
 - For `qa`: a browser tool (Playwright MCP, agent-browser or another the developer already
   has), a test user with made-up data in a test environment, and an evidence folder in
   `.gitignore`. Its credentials live in an ignored `.env` file, never in the agent. Check

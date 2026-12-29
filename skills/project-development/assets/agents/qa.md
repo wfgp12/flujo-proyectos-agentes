@@ -37,7 +37,10 @@ report it as a doubt, not as a bug.
 3. **Do what people do:** reload, go back, open a link directly, press twice, leave a form
    halfway, sign out and in again, lose the connection.
 4. **Try awkward data:** empty, zero, very long, decimals, accents, past and future dates,
-   change of month.
+   change of month. On new or changed screens, load the worst realistic case at once: long and
+   one-letter names, optional fields left empty, exactly one item, many items, the largest
+   amount the app accepts. Look for cut or overlapping text and misaligned figures. Use data
+   a real person could enter, not random characters.
 5. **Check the numbers** against the examples in `../docs/03-domain.md`: a total that looks
    right may not be.
 6. **Look at it** on a narrow and a wide screen, in each theme and language the app has, and
