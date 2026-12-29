@@ -56,6 +56,20 @@ Starter, View or Collab):
 - If the quota runs out, continue as if Figma were off, don't block the work, and note what
   still needs syncing.
 
+## Optional companion skills
+
+If the developer has them installed, they go deeper than this skill on one topic. Nothing
+here depends on them. Load one only when the work needs it, never by default. The project's
+direction, tokens and `docs/ui/interaction.md` win over whatever they say.
+
+- **Motion and gestures** (`emil` plugin, by Emil Kowalski): `emil:animate-expo` for React
+  Native and Expo, `emil:emil-design-eng` for the web. Only when the screen has an animation
+  or a gesture that passes the questions in pass 9.
+- **Marketing sites** (`taste-skill` plugin): `taste-skill:design-taste-frontend` for landing
+  pages and portfolios, only if the developer asks for it. Not for apps. Give it the direction
+  from step 2 instead of letting it choose one, and drop its section quota if the content
+  doesn't fill it. While active, it runs its own check at the end of each response.
+
 ## Core principle
 
 Generic UI isn't fixed with a list of bans. It's fixed with a **direction drawn from the
@@ -232,8 +246,11 @@ Run them in order. Finish each one across the whole screen before starting the n
 8. **Visuals**: remove filler; the hero gets a real visual or a product preview; apps
    rarely need generated images. If an image tool is used, show the prompt and ask before
    each paid generation.
-9. **Motion**: remove loops, bounces and animated layouts; a single easing curve; at most
-   one entrance on load; respect `prefers-reduced-motion`.
+9. **Motion**: before animating, answer two questions. How often is it seen? Something used
+   many times a day (tabs, typing, frequent toggles) isn't animated. What is it for? Feedback,
+   showing where something came from, or making a change of state clear; if there is no
+   answer, don't animate it. Then: remove loops, decorative bounces and animated layouts; a
+   single easing curve; at most one entrance on load; respect `prefers-reduced-motion`.
 
 Rule for every pass: don't replace removed decoration with another trend (glassmorphism,
 neon, bento, beige with serif and italics). That is slop too.
