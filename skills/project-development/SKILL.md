@@ -56,6 +56,25 @@ tester write them, and the CI job `protected-tests` keeps them in their own `tes
 If a light package turns out to touch something risky, the architect stops and proposes
 switching it to isolated.
 
+## Model per role
+
+The strongest model goes where a mistake spreads to everything after it.
+
+| Role | Model | Why |
+|---|---|---|
+| Architect | Opus, chosen by the developer in the session | Plans, coordinates and decides |
+| `tester` | `inherit`, the architect's | A wrong criterion or test makes everything after it wrong |
+| `implementer` | `sonnet` | The approved tests already bound the work |
+| `reviewer`, `qa` | `sonnet` | They reason about what they see, not only read |
+| `Explore` | `haiku` | Locates and summarizes |
+
+- **When to move the implementer up.** Launch it with `model: opus` if the package touches
+  money, security or concurrency, or if it failed twice on the same package. After two
+  failures, check the premise first (see `references/architect-role.md`): a stronger model
+  doesn't fix a wrong test or design.
+- **Haiku searches, it doesn't decide.** Whoever decides from requirements, ADRs, criteria
+  or contracts reads them directly; a summary can drop the condition that matters.
+
 ## Flow per WBS package
 
 One package at a time. Don't chain the next one without the developer's OK or a notice
@@ -197,7 +216,7 @@ mutation, SonarCloud and Graphify. With two repos, also the `../coordination/` f
 | `references/graphify.md` | Graphify usage per role |
 | `references/coordination.md` | Back ↔ front: contracts, status, handoffs, lessons |
 | `references/setup.md` | Setting up a repo |
-| `assets/agents/tester.md`, `implementer.md`, `reviewer.md`, `qa.md` | Subagent definitions to copy into `.claude/agents/` |
+| `assets/agents/tester.md`, `implementer.md`, `reviewer.md`, `qa.md`, `explore.md` | Subagent definitions to copy into `.claude/agents/` |
 | `assets/criteria-template.md` | Copy to `criteria/_template.md` |
 | `assets/hooks/test-guard.mjs` | Lanes hook |
 | `assets/settings.json` | Claude Code permissions and hook |
