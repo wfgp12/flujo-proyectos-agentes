@@ -57,6 +57,9 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
   self-reviews, and the tester still writes the tests. In risky ones (isolated mode) the
   implementer and the reviewer step in. That spends fewer tokens without losing the split
   between who tests and who codes.
+- **A model for each job.** Opus to decide and write the tests, Sonnet to implement and
+  review, and Haiku to search and read. In packages with money, security or concurrency,
+  the implementer moves up to Opus.
 - **Use the app, don't just test it.** A `qa` agent walks through it in the browser like a
   person when a module closes and before delicate UI changes. Every confirmed failure
   becomes a test before it is fixed.

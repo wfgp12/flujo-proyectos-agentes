@@ -59,6 +59,9 @@ Sokolovsky, licencia CC BY 4.0.
   se autorrevisa, y el tester sigue escribiendo las pruebas. En los de riesgo (modo
   aislado) entran el implementador y el revisor. Así se gastan menos tokens sin perder la
   separación entre quien prueba y quien programa.
+- **Modelo según el trabajo.** Opus para decidir y escribir las pruebas, Sonnet para
+  implementar y revisar, y Haiku para buscar y leer. En paquetes de dinero, seguridad o
+  concurrencia, el implementador sube a Opus.
 - **Usar la app, no solo probarla.** Un agente `qa` la recorre en el navegador como una
   persona al cerrar cada módulo y antes de cambios delicados de interfaz. Cada fallo
   confirmado se convierte en una prueba antes de arreglarse.
