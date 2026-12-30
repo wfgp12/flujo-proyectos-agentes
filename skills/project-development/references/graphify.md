@@ -19,6 +19,7 @@ each agent with `ToolSearch` (the connector's tools may load on demand) plus onl
 | tester | `graphify_find`, `graphify_tests_for` |
 | implementer | `graphify_find`, `graphify_file_neighbors`, `graphify_impact` |
 | reviewer | `graphify_impact`, `graphify_tests_for` |
+| Explore | `graphify_find`, `query_graph` |
 
 Write each one with its full name, `mcp__<server>__graphify_find`. The `<server>` part
 depends on how the connector was added, may be an ID and can differ between the desktop app

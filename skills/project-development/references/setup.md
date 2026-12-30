@@ -36,6 +36,7 @@ folders, or let the CI job be the only guard.
 ```
 .claude/
 ├── agents/tester.md, implementer.md, reviewer.md   ← assets/agents/, with the <PLACEHOLDERS> filled in
+├── agents/explore.md                               ← same; replaces the built-in Explore
 ├── agents/qa.md                                    ← same, only in the repo with the interface
 ├── hooks/test-guard.mjs                            ← assets/hooks/
 └── settings.json                                   ← assets/settings.json (change REPO-tester)
@@ -49,6 +50,8 @@ criteria/_template.md                               ← assets/criteria-template
 - For the implementer in a repo with an interface: `Skill` is in its tools so it can load the
   optional motion skills (see "Optional companion skills" in `ui-no-slop`). In a repo without
   an interface, remove `Skill` and that paragraph.
+- Launch `Explore` and the implementer once and check in `/tasks` that they run on the model
+  their file sets. An environment variable or an organization's allowlist can change it.
 - For `qa`: a browser tool (Playwright MCP, agent-browser or another the developer already
   has), a test user with made-up data in a test environment, and an evidence folder in
   `.gitignore`. Its credentials live in an ignored `.env` file, never in the agent. Check
@@ -83,9 +86,9 @@ the same branch to be checked out in two folders.
 - Connect the repo in Graphify and confirm it is indexed with `list_repositories`.
 - Add a line to `CLAUDE.md`: "To locate code use Graphify before reading whole files; see
   the `commitSha` rule in the `project-development` skill".
-- Give the tester, implementer and reviewer access as described in "Tool access" in
+- Give the tester, implementer, reviewer and Explore access as described in "Tool access" in
   `graphify.md`.
-- Check it: ask each of the three to call one of its Graphify tools on a known symbol,
+- Check it: ask each of them to call one of its Graphify tools on a known symbol,
   without grep, and report the tool's name and the file it returned. An agent
   edited moments ago may still run with its old tool list: repeat the check a little later
   or in a new session before concluding that it fails. If it still lacks the tool, the

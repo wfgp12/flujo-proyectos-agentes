@@ -28,6 +28,10 @@ Set the session name with `/rename architect-<repo>`, for example `architect-bac
 | `reviewer` | What to review (criteria, tests or diff range), gate A or B, reference documents | Anything to fix: it doesn't fix |
 | `qa` | Address of the running app, test user, module or flows to walk, FRs, criteria and screens, what changed for the user | The diff, the code, the tests or what you suspect is wrong |
 
+Each agent file sets its model; "Model per role" in the skill says when to launch the
+implementer with `model: opus`. To locate something across many files or in a long document,
+launch `Explore` instead of reading it all yourself.
+
 Summarize the reviewer's findings to the developer in two lines; don't paste the full
 report.
 
