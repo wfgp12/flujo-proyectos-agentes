@@ -74,7 +74,7 @@ phase that uses it, not all of them up front.
 | 3. Domain | Planning | `03-domain.md` | Interview closed; glossary and invariants approved |
 | 4. Architecture, stack and ADRs | Planning | `04-architecture.md`, `adr/` | The developer picks the stack from the proposed options; ADRs accepted |
 | 5. Interface design | Planning | `docs/ui/`: direction, screens and states, mockups, tokens | UX walkthrough done; direction and key screens approved |
-| 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | WBS, estimate and quality thresholds approved; with a client, also the quote |
+| 6. Plan and WBS | Planning | `05-plan.md`, WBS per the management setup | Fresh reading resolved; WBS, estimate and quality thresholds approved; with a client, also the quote |
 | 7. Setup | Planning → Executing | CLAUDE.md per repo, repos and CI ready | Ready for `project-development` |
 
 ### Phase 0: discovery
@@ -238,6 +238,21 @@ Use `references/templates/05-plan.md` and `references/management.md`.
   phase, it is a range after phase 2, never a firm price.
 - `05-plan.md` holds stakeholders, risks, quality thresholds and communication rules. The
   quality thresholds go into the CI as they are.
+
+**Fresh reading before approving the plan.** Whoever wrote the documents fills their gaps
+from memory, and the development agents won't have that memory. Launch one new subagent,
+read-only and not a fork of this conversation, on the session's model. Give it only the
+paths: `01` to `05`, the ADRs, the WBS and `docs/ui/` if it exists. Don't tell it what was
+discussed or what worries you. It reports, each with its file and section, most serious
+first:
+- what it would have to guess to build the first packages;
+- contradictions between documents, or with an ADR;
+- FRs without a package, packages without an FR, and dependencies in the wrong order;
+- rules or criteria that can't be tested as written.
+
+Discard what the documents already answer and bring the rest to the developer, who decides.
+Fix the documents, not only the chat. One reading is enough; repeat it only if the answers
+changed the architecture or the data model. In a very small project, offer to skip it.
 
 ### Phase 7: setup
 
