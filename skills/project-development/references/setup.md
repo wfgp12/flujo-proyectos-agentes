@@ -45,6 +45,12 @@ criteria/_template.md                               ← assets/criteria-template
 - Adjust the hook's `PROTECTED` to where tests live in that stack.
 - Fill the agents' placeholders with the repo's real commands and patterns: one example
   file per pattern, not generic descriptions.
+- `settings.json` turns off Claude's signature (`attribution`) and blocks reading `.env` and
+  `.env.*`, except `.env.example` and `.env.qa`. Keep the exceptions after the rules they
+  open. If an agent needs to know which variables exist, it reads `.env.example`. The block
+  covers the file tools and commands such as `cat .env`, not a script that opens the file,
+  so real production secrets don't belong in the repo folder at all. Check it in a new
+  session: reading `.env` is denied and reading `.env.example` works.
 - Test the hook before moving on: the implementer can't edit a test, the tester can't edit
   code and nobody else can write in the tester's worktree.
 - For the implementer in a repo with an interface: `Skill` is in its tools so it can load the
@@ -54,7 +60,8 @@ criteria/_template.md                               ← assets/criteria-template
   their file sets. An environment variable or an organization's allowlist can change it.
 - For `qa`: a browser tool (Playwright MCP, agent-browser or another the developer already
   has), a test user with made-up data in a test environment, and an evidence folder in
-  `.gitignore`. Its credentials live in an ignored `.env` file, never in the agent. Check
+  `.gitignore`. Its credentials live in `.env.qa`, ignored by git and
+  with nothing else in it, never in the agent. Check
   that it can sign in; if the provider blocks automated sign-in, agree with the developer
   on another way for the test environment only.
 
