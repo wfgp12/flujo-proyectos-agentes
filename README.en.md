@@ -111,6 +111,7 @@ organization allows it. They are also attached to each
 | Graphify (MCP connector) | Locating code and impact without reading whole files | Optional |
 | Archify | Visual diagrams | Optional |
 | Figma (MCP connector) | Reading existing designs, syncing tokens, showing approved mockups (`ui-no-slop`) | Optional, off by default |
+| Strix | Simulated attack on a test environment before an official release (`project-audit`) | Optional; needs Docker and an API key billed separately |
 | `emil` and `taste-skill` skills | Animations and gestures (`emil`); landing pages and portfolios (`taste-skill`) | Optional; used only if installed and needed |
 
 The configuration files in `assets/` come with a JavaScript/TypeScript example, and
