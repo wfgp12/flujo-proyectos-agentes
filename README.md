@@ -22,7 +22,7 @@ flowchart LR
 | Skill | Cuándo se usa | Qué produce |
 |---|---|---|
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | Al arrancar un proyecto nuevo | `docs/` con acta, requisitos, dominio, arquitectura C4, ADR y plan; EDT en el repo, Notion o GitHub Projects; un `CLAUDE.md` por repo |
-| [`project-development`](skills/project-development/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios y pruebas aprobados, PR a `main` con checks de calidad, commits pequeños y explicados |
+| [`project-development`](skills/project-development/SKILL.md) | En la sesión del arquitecto, paquete por paquete | Código con criterios aprobados y pruebas primero, PR a `main` con checks de calidad, commits pequeños y explicados |
 | [`project-audit`](skills/project-audit/SKILL.md) | Antes de entregar, en una sesión nueva | Informe de hallazgos (OWASP API Top 10, dependencias, secretos, mutación, e2e, RNF) y acta de cierre |
 | [`ui-no-slop`](skills/ui-no-slop/SKILL.md) | En la fase 5 de la planeación, en cada PR con interfaz (gate B del revisor) y en la auditoría; también sola | `docs/ui/` con dirección, pantallas y estados, reglas de interacción, tokens y mockups HTML con recorrido de UX; auditorías de UI con checklist y prueba de plantilla |
 
