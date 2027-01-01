@@ -46,6 +46,9 @@ person using them. The previous Spanish version (`proyecto-inicio`, `proyecto-de
 - **Ask before approving.** Requirements and domain go through an interview in short rounds
   that looks for gaps and contradictions. It adapts the idea of Matt Pocock's
   [grilling](https://github.com/mattpocock/skills).
+- **Read the plan with fresh eyes.** Before it is approved, an agent that didn't see the
+  conversation reads the documents and says what it would have to guess. It adapts the idea
+  of Google's [Elephant-Goldfish](https://github.com/google/elephant-goldfish-model).
 - **Estimate with your own data.** Hours per package, cost, reserve and, with a client, a
   quote. Whoever runs the project sets the rate and markup, and estimates are corrected
   with real hours ([guide](skills/project-kickoff/references/estimation.md)).
