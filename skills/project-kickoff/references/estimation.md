@@ -15,7 +15,7 @@ is missing is marked `> Pending decision:`. State the currency in every figure.
 
 ## 1. Hours per package
 Estimate the developer's own hours, not the agents' running time. Include talking to the
-client, approving criteria and tests, reviewing, testing by hand, deploying and fixing.
+client, approving criteria, reviewing, testing by hand, deploying and fixing.
 
 For each package, three values: optimistic (O), likely (L) and pessimistic (P).
 `Hours = (O + 4 × L + P) / 6`. For example, 4, 6 and 14 give 7 h.
