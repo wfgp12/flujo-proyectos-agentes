@@ -43,7 +43,19 @@ copied.
 |---|---|
 | OWASP ZAP, baseline scan | `docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t <url> -r zap.html` |
 | ZAP against the API | `docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py -t <url>/openapi.json -f openapi -r zap-api.html` |
+| Strix, simulated attack (optional) | `strix -n -t <test url> -t <openapi.json> --scan-mode deep --max-budget <USD> --instruction-file <scope.md>` |
 | Headers | `curl -sI <url>` and check HSTS, `X-Content-Type-Options`, CSP, `Referrer-Policy` |
+
+Strix needs Docker running and a model API key (`STRIX_LLM`, `LLM_API_KEY`); some providers
+block offensive testing unless the account is verified, so check its provider list first.
+- Read "Simulated attack" in `security.md` before using it. Run it from a folder outside the
+  repo and set `STRIX_TELEMETRY=0`.
+- The scope file says what is in and out of scope, the focus areas and the test users. Delete
+  it at the end.
+- `deep` takes hours: run it in the background. `standard` is enough for a closed module.
+- Results are in `strix_runs/<run>/`; `run.json` has the status. They can hold working
+  exploits and credentials: keep them out of the repo and copy only the redacted findings.
+- Use the program, not its skills: some of them fix the code directly and skip the tester.
 
 ## 6. Tests, performance and accessibility
 | Tool | Use |
