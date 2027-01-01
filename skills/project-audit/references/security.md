@@ -54,6 +54,33 @@ check that every query is parameterized.
 - Repeat the API1 and API6 cases by hand with two test accounts.
 - Check that a 500 error doesn't leak internal details.
 
+### Simulated attack (optional, before an official release)
+ZAP looks for known weaknesses. A tool such as Strix sends AI agents to break in, and
+reports what it managed to exploit. Offer it when the app handles money, personal data or
+several users' data. It adds to sections 1–4, it doesn't replace them.
+
+**Before launching it**, show the developer the target, the scan mode, the spending cap and
+the model provider, and wait for their OK. Each of these must hold:
+- The target is a test environment of the project, never production, with its own database
+  and made-up data that can be restored. The attack is real and can change or delete data.
+- Email, payments, the identity provider and any other third party are in test mode or
+  listed as out of scope.
+- Two test users made for this, so it can try to reach one's data from the other.
+- If it also gets the code, it is a clean copy outside the repo: the tool can write to it.
+- The developer accepts that the chosen model provider receives what the tool analyzes, and
+  sets the key as an environment variable. Never ask for it in the chat.
+
+**Afterwards:**
+1. Confirm each finding by repeating its steps. Only what you reproduce goes into the
+   report, with this skill's severity, not the tool's. The rest is "to verify".
+2. Check that the scan finished and what it covered. Finding nothing, or stopping at the
+   spending cap, doesn't mean the app is secure; say what wasn't tested.
+3. Don't apply the tool's automatic fixes. Critical and high findings become `fix/`
+   packages, so the tester writes the test that reproduces them first.
+4. After the fixes, repeat the attack on those points. The release waits while a critical
+   or high finding is open.
+5. Restore the environment, delete the test users and revoke the key.
+
 ## 6. Frontend and mobile
 - Where the token is stored: on the web, prefer memory or an `httpOnly` cookie over
   `localStorage`; on mobile, the platform's secure storage (for example

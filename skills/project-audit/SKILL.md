@@ -17,7 +17,7 @@ reviewer exists: whoever built something isn't a good judge of what slipped past
   or the steps to reproduce it. Without evidence, it is marked "to verify".
 - **Read-only on the repo.** Reports go in `docs/audit/<date>/`. Tools are installed
   outside the repo or run with `npx`, without touching the project's dependency files.
-- **No attacks outside your own systems.** Dynamic tests (ZAP, k6) run against an
+- **No attacks outside your own systems.** Dynamic tests (ZAP, k6, a simulated attack) run against an
   environment of the project, never against third-party services, and with the developer's
   OK before launching them.
 - Ask the developer which environment to use (local, preview or production) and for test
@@ -30,7 +30,7 @@ reviewer exists: whoever built something isn't a good judge of what slipped past
 | 1. Inventory | Repos, containers, endpoints, screens, dependencies, expected secrets, risk areas | `references/tools.md` §1 |
 | 2. Static security | Dependencies, secrets in the history, SAST, configuration | `references/security.md` §1–3 |
 | 3. Security per endpoint | Authorization matrix and the OWASP API Top 10 checklist | `references/security.md` §4 |
-| 4. Dynamic and client security | Baseline scan against the test environment, headers, CORS, limits, token storage on web and mobile | `references/security.md` §5–6 |
+| 4. Dynamic and client security | Baseline scan against the test environment, headers, CORS, limits, token storage on web and mobile. Optional before an official release: a simulated attack | `references/security.md` §5–6 |
 | 5. Tests | Full suite, full mutation, coverage, FR → criterion → test traceability, e2e of critical flows | `references/testing.md` §1–5 |
 | 6. NFRs and quality | Performance, accessibility, quality gate, complexity and duplication | `references/testing.md` §6–7 |
 | 6b. Interface | `ui-no-slop` REVIEW mode on the main screens: audit, every state, checklist and template test, compared with `docs/ui/` | `ui-no-slop` skill |
