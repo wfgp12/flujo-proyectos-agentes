@@ -2,7 +2,8 @@
 
 CLAUDE.md is the context every session and every subagent reads. It must hold what is
 needed to work without opening `../docs` for every task, but it doesn't repeat documents.
-Whatever doesn't fit is linked. Aim for 300–500 lines at most. If it grows past that, it is
+Whatever doesn't fit is linked. Aim for under 200 lines: every session and most
+subagents load it whole, and a long file is followed less. If it grows past that, it is
 almost always because it accumulated workflow detail; that detail lives in the agent
 definitions and in the `project-development` skill.
 
