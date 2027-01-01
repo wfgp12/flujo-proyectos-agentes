@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Cheap, read-only reviewer. Reads a package's criteria, tests or diff and returns short findings for the architect; doesn't fix, approve or write anything. Use it before showing criteria or red tests to the developer and before the code commits.
+description: Cheap, read-only reviewer. Reads a package's criteria, tests or diff and returns short findings for the architect; doesn't fix, approve or write anything. Use it before showing criteria to the developer, before the `test:` commit of the red tests and before the code commits.
 tools: Read, Grep, Glob, Bash, <GRAPHIFY_TOOLS>
 model: sonnet
 ---
@@ -23,7 +23,7 @@ apply. Don't explore the whole repo. If some data is missing, say so.
 If Graphify is available: `graphify_impact` with `include_risk=true` and
 `graphify_tests_for` on what the diff touches.
 
-## Gate A: criteria and red tests
+## Gate A: criteria (before the developer sees them) and red tests (before the `test:` commit)
 1. **Contradictions:** with already approved criteria, the FR, the domain, the ADRs or a
    contract.
 2. **Missing cases:** exact boundaries, rounding, zero and negatives, dates and time zone,

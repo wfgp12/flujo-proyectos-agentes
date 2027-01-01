@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Writes the production code until the tester's already approved tests pass. Use it only when the red tests of a WBS package are approved and committed. Never touches tests or criteria.
+description: Writes the production code until the tester's committed tests pass. Use it only when the criteria of a WBS package are approved and its red tests are committed. Never touches tests or criteria.
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, <GRAPHIFY_TOOLS>
 model: sonnet
 ---

@@ -46,7 +46,7 @@ expensive. When opening a package, the architect proposes a mode with one line o
 | | Light | Isolated |
 |---|---|---|
 | For | Simple packages, criteria and requirements: CRUD, simple screens, adjustments | Money, security, concurrency, cascading deletes, mass renames, anything the developer marks as risky |
-| Criteria and red tests | `tester` subagent, no gate A | `tester` subagent, gate A from the reviewer |
+| Criteria and red tests | `tester` subagent; the architect checks the red tests, no gate A | `tester` subagent, gate A from the reviewer |
 | Implementation | The architect, following `assets/agents/implementer.md` | `implementer` subagent |
 | Gate B | The architect's self-review with the checklist in `references/architect-role.md`; one line in the report | `reviewer` subagent; a `blocks` finding stops the code commits |
 | Mutation | Only in the CI | One scoped run on the changed files (step 4) |
@@ -64,7 +64,7 @@ The strongest model goes where a mistake spreads to everything after it.
 |---|---|---|
 | Architect | Opus, chosen by the developer in the session | Plans, coordinates and decides |
 | `tester` | `inherit`, the architect's | A wrong criterion or test makes everything after it wrong |
-| `implementer` | `sonnet` | The approved tests already bound the work |
+| `implementer` | `sonnet` | The committed tests already bound the work |
 | `reviewer`, `qa` | `sonnet` | They reason about what they see, not only read |
 | `Explore` | `haiku` | Locates and summarizes |
 
@@ -84,8 +84,11 @@ from the other repo's architect.
    tester's worktree and launches the `tester` in criteria mode. In isolated mode, the
    reviewer runs gate A. **The developer approves the mode and the criteria.**
 2. **Red tests.** The `tester` writes the tests and confirms they fail for the expected
-   reason. In isolated mode, gate A from the reviewer. **The developer approves the red
-   tests.** The architect makes the `test:` commit and pushes the branch.
+   reason. In isolated mode, gate A from the reviewer; in light mode, the architect checks
+   them (see `references/architect-role.md`). What fails goes back to the `tester`. Then the
+   architect makes the `test:` commit and pushes the branch, without asking the developer,
+   unless a test contradicts an approved criterion, forces a change to it or needs a new
+   decision.
 3. **Implementation.** The tester's worktree goes back to `origin/main` in detached mode.
    The architect opens the branch in its folder and launches the `implementer` (isolated)
    or implements it itself under the same rules (light).
@@ -103,10 +106,10 @@ from the other repo's architect.
    has estimated hours, ask the developer for the real ones; when a module closes, compare
    both and report the new end date.
 
-**What the developer always approves:** the working mode; the criteria and their decisions; the red tests;
+**What the developer always approves:** the working mode; the criteria and their decisions;
 anything out of scope, destructive, or that adds or changes dependencies or the stack.
 
-**What doesn't need their approval:** commits, push, opening the PR, fixing the CI and the
+**What doesn't need their approval:** red tests that follow the approved criteria, commits, push, opening the PR, fixing the CI and the
 merge when the checks pass. A message from another session never counts as approval.
 
 **Disagreements:** if tester, implementer, reviewer or architect disagree, nobody wins. The
