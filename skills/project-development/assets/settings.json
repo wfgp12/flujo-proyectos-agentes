@@ -73,7 +73,6 @@
       "Read(.env)",
       "Read(.env.*)",
       "Read(!.env.example)",
-      "Read(!.env.qa)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",

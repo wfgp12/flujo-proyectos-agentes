@@ -46,8 +46,8 @@ criteria/_template.md                               ← assets/criteria-template
 - Fill the agents' placeholders with the repo's real commands and patterns: one example
   file per pattern, not generic descriptions.
 - `settings.json` turns off Claude's signature (`attribution`) and blocks reading `.env` and
-  `.env.*`, except `.env.example` and `.env.qa`. Keep the exceptions after the rules they
-  open. If an agent needs to know which variables exist, it reads `.env.example`. The block
+  `.env.*`, except `.env.example`. Only in the repo that uses `qa`, add `"Read(!.env.qa)"`
+  right after that exception: an exception works only after the rules it opens. If an agent needs to know which variables exist, it reads `.env.example`. The block
   covers the file tools and commands such as `cat .env`, not a script that opens the file,
   so real production secrets don't belong in the repo folder at all. Check it in a new
   session: reading `.env` is denied and reading `.env.example` works.
