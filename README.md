@@ -48,6 +48,9 @@ Sokolovsky, licencia CC BY 4.0.
 - **Preguntar antes de aprobar.** Los requisitos y el dominio pasan por una entrevista en
   rondas cortas que busca huecos y contradicciones. Adapta la idea de
   [grilling](https://github.com/mattpocock/skills), de Matt Pocock.
+- **Leer el plan con ojos nuevos.** Antes de aprobarlo, un agente que no vio la conversación
+  lee los documentos y dice qué tendría que adivinar. Adapta la idea de
+  [Elephant-Goldfish](https://github.com/google/elephant-goldfish-model), de Google.
 - **Estimar con datos propios.** Horas por paquete, costo, reserva y, si hay un cliente,
   cotización. La tarifa y el margen los pone quien lleva el proyecto, y lo estimado se
   corrige con las horas reales ([guía](skills/project-kickoff/references/estimation.md)).
@@ -140,6 +143,7 @@ skills/
 ├── project-audit/         SKILL.md + references/ (herramientas, seguridad, pruebas, informe)
 └── ui-no-slop/            SKILL.md (dirección, modos crear y revisar, pasadas, checklist) + references/ (UX e interacción)
 scripts/empaquetar.sh      Genera los .skill para subirlos a Claude
+scripts/probar-hook.mjs    Prueba el hook que separa al tester de los demás
 ```
 
 ## Un ejemplo real
