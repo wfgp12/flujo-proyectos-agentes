@@ -41,6 +41,17 @@ isolated if the package touches money, security, concurrency, cascading deletes 
 rename, or if the developer asks for it. Otherwise propose light. If you are unsure, it's
 isolated.
 
+## Checking the red tests in light mode
+No reviewer or developer sees them before the `test:` commit, so check them yourself:
+- Every approved criterion has at least one test with its ID, and no test asks for something
+  the criteria don't say.
+- Run them: each one fails because the behavior is missing, not because of a typo, an import
+  or the setup.
+- They check results the user or the API would see, with the values from the criteria.
+
+Anything wrong goes back to the `tester`. Ask the developer only if a criterion has to change
+or there is a new decision.
+
 ## Implementing in light mode
 - Read `.claude/agents/implementer.md` and follow its rules as if you were the implementer:
   start from the red tests, the smallest change, refactor only on green, nothing outside
